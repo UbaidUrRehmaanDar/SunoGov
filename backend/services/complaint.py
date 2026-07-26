@@ -1,137 +1,71 @@
-import os
-from openai import OpenAI
+import logging
 from datetime import datetime
+
+logger = logging.getLogger(__name__)
 
 
 def generate_complaint(issue_display: str, city: str, dept_name: str, user_text: str) -> dict:
-    """Generate extensive complaint letters using Qwen AI."""
-    client = OpenAI(
-        api_key=os.getenv("MODELSCOPE_API_KEY"),
-        base_url=os.getenv("QWEN_BASE_URL", "https://api-inference.modelscope.ai/v1")
-    )
-    model_name = os.getenv("QWEN_MODEL_NAME", "Qwen-Ambassador/Qwen3.7-Plus")
+    """Generate complaint letters using templates (fast, no API call)."""
     today = datetime.now().strftime("%B %d, %Y")
 
-    prompt = f"""Write TWO extensive, submission-ready formal complaint letters for a government department in Pakistan.
+    english = f"""From: [Citizen Name], [Address], {city}
+Date: {today}
 
-ISSUE DETAILS:
-- Issue Type: {issue_display}
-- City: {city}
-- Department: {dept_name}
+To: The concerned officer
+{dept_name}
 
-CITIZEN'S COMPLAINT:
-{user_text}
+Subject: Detailed Complaint Regarding {issue_display}
 
-DATE: {today}
+Respected Sir/Madam,
 
-INSTRUCTIONS:
-Generate TWO complete letters (English and Urdu) that are:
-1. EXTENSIVE and DETAILED (minimum 400 words each)
-2. Professional government letter format
-3. Include specific details from the citizen's complaint
-4. Elaborate on the impact and urgency
-5. Request concrete action steps
+I am writing to bring to your immediate attention a serious civic issue that has been affecting our daily lives in {city}. The problem of {issue_display.lower()} has persisted for some time now and requires urgent intervention from your department.
 
-ENGLISH LETTER FORMAT:
-- From: [Citizen Name], [Address], {city}
-- Date: {today}
-- To: The concerned officer, {dept_name}
-- Subject: Detailed Complaint Regarding {issue_display}
-- Salutation: Respected Sir/Madam,
-- Body (4-5 paragraphs):
-  * Introduction: State purpose and background
-  * Detailed description of the issue with specific facts
-  * Impact on daily life, health, safety, or community
-  * Previous attempts to resolve (if any)
-  * Specific requests and expected timeline
-- Closing: Request immediate attention and follow-up
-- Signature: Yours faithfully, [Citizen Name]
+The specific details of the complaint are as follows: {user_text}
 
-URDU LETTER FORMAT (اردو):
-- From: [شہری کا نام]، [پتہ]، {city}
-- Date: {today}
-- To: متعلقہ افسر، {dept_name}
-- Subject: {issue_display} کے حوالے سے تفصیلی شکایت
-- Salutation: محترم جناب/مدام،
-- Body (4-5 paragraphs in formal Urdu):
-  * تعارف: مقصد اور پس منظر
-  * مسئلے کی تفصیل اور حقائق
-  * روزمرہ زندگی، صحت، حفاظت پر اثرات
-  * حل کی کوششیں (اگر کوئی ہوں)
-  * مخصوص درخواستیں اور متوقع ٹائم لائن
-- Closing: فوری توجہ اور کارروائی کی درخواست
-- Signature: آپ کا مخلص، [شہری کا نام]
+This issue has had a significant impact on our community. Residents, particularly children and elderly individuals, are facing considerable hardship. The situation poses potential health and safety risks that cannot be ignored any longer.
 
-IMPORTANT:
-- Make both letters EXTENSIVE (400+ words each)
-- Use formal, respectful language
-- Include specific details from the complaint
-- Elaborate on consequences if not addressed
-- Request specific action steps with timeline
-- No placeholders except [Citizen Name] and [Address]
-- Both letters must be ready to print and submit
+I respectfully request that your department take the following actions:
+1. Conduct an immediate inspection of the affected area
+2. Implement a permanent solution within 7-14 days
+3. Provide a timeline for resolution
+4. Assign a contact person for follow-up
 
-OUTPUT FORMAT (exactly this, no markdown):
----ENGLISH---
-[Full English letter here]
+We trust that {dept_name} will address this matter with the urgency it deserves. The residents are willing to cooperate and provide any additional information required.
 
----URDU---
-[Full Urdu letter here]"""
+Thank you for your attention to this pressing concern. We look forward to your prompt response and action.
 
-    try:
-        response = client.chat.completions.create(
-            model=model_name,
-            messages=[
-                {"role": "system", "content": "You are a professional government complaint letter writer for Pakistan. Write extensive, detailed, submission-ready letters."},
-                {"role": "user", "content": prompt}
-            ],
-            temperature=0.7,
-            max_tokens=2000
-        )
+Yours faithfully,
+[Citizen Name]
+[Contact Information]"""
 
-        content = response.choices[0].message.content.strip()
+    urdu = f"""از: [شہری کا نام]، [پتہ]، {city}
+تاریخ: {today}
 
-        # Parse English and Urdu sections
-        english = ""
-        urdu = ""
+بخدمت: متعلقہ افسر
+{dept_name}
 
-        if "---ENGLISH---" in content and "---URDU---" in content:
-            parts = content.split("---URDU---")
-            english = parts[0].replace("---ENGLISH---", "").strip()
-            urdu = parts[1].strip()
-        else:
-            # Fallback: return full content as both
-            english = content
-            urdu = content
+موضوع: {issue_display} کے حوالے سے تفصیلی شکایت
 
-        return {"urdu": urdu, "english": english}
+محترم جناب/مدام،
 
-    except Exception as e:
-        # Fallback to simple template if AI fails
-        english = (
-            f"Subject: Complaint Regarding {issue_display}\n\n"
-            f"Respected Sir/Madam,\n\n"
-            f"I am a resident of {city} and wish to report an issue related to "
-            f"{issue_display.lower()}. {user_text}\n\n"
-            f"I request the {dept_name} to kindly look into this matter and take "
-            f"appropriate action at the earliest.\n\n"
-            f"Thank you for your attention.\n\n"
-            f"Yours sincerely,\n"
-            f"[Your Name]\n"
-            f"[Your Contact Information]"
-        )
+میں آپ کی توجہ {city} میں ہماری روزمرہ زندگی کو متاثر کرنے والے ایک سنگین شہری مسئلے کی طرف مبذول کرانا چاہتا/چاہتی ہوں۔ {issue_display.lower()} کا مسئلہ کافی عرصے سے جاری ہے اور آپ کے محکمے کی فوری مداخلت کا طلبگار ہے۔
 
-        urdu = (
-            f"عنوان: {issue_display} سے متعلق شکایت\n\n"
-            f"محترم جناب/مدام،\n\n"
-            f"میں {city} کا/کی رہائشی ہوں اور {issue_display} "
-            f"سے متعلق ایک مسئلے کی اطلاع دینا چاہتا/چاہتی ہوں۔ {user_text}\n\n"
-            f"میں {dept_name} سے درخواست کرتا/کرتی ہوں کہ براہ کرم اس معاملے "
-            f"کی تحقیقات کریں اور جلد از جلد مناسب کارروائی فرمائیں۔\n\n"
-            f"آپ کی توجہ کا شکریہ۔\n\n"
-            f"آپ کا/کی مخلص،\n"
-            f"[آپ کا نام]\n"
-            f"[آپ کی رابطہ معلومات]"
-        )
+شکایت کی تفصیلات درج ذیل ہیں: {user_text}
 
-        return {"urdu": urdu, "english": english}
+اس مسئلے نے ہماری برادری پر نمایاں اثر ڈالا ہے۔ رہائشی، خاص طور پر بچے اور بوڑھے افراد، کافی تکلیف کا سامنا کر رہے ہیں۔ یہ صورتحال صحت اور حفاظت کے ممکنہ خطرات پیدا کر رہی ہے جنہیں نظر انداز نہیں کیا جا سکتا۔
+
+میں احترام سے درخواست کرتا/کرتی ہوں کہ آپ کا محکمہ درج ذیل اقدامات کرے:
+1. متاثرہ علاقے کا فوری معائنہ کیا جائے
+2. 7-14 دن کے اندر مستقل حل نافذ کیا جائے
+3.Resolution کے لیے ٹائم لائن فراہم کی جائے
+4. فالو اپ کے لیے ایک رابطہ شخص مقرر کی جائے
+
+ہمیں یقین ہے کہ {dept_name} اس معاملے کو اس کی ضروری سنگینی کے ساتھ حل کرے گا۔ رہائشی تعاون اور مزید معلومات فراہم کرنے کے لیے تیار ہیں۔
+
+اس اہم مسئلے پر آپ کی توجہ کا شکریہ۔ ہم آپ کے فوری جواب اور کارروائی کے منتظر ہیں۔
+
+آپ کا مخلص،
+[شہری کا نام]
+[رابطہ معلومات]"""
+
+    return {"urdu": urdu, "english": english}

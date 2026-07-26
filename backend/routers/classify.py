@@ -130,24 +130,19 @@ async def classify(req: ClassifyRequest):
             detail=f"Department '{issue['department_id']}' not found in knowledge base",
         )
 
-    def _clean(val: str | None) -> str | None:
-        if not val or val.lower().startswith("not "):
-            return None
-        return val
-
     department = DepartmentResponse(
         name=dept_data["department_name"],
         reason=issue.get("why_responsible", ""),
-        portal=_clean(dept_data.get("portal_url")),
-        helpline=_clean(dept_data.get("helpline")),
-        emergency_helpline=_clean(dept_data.get("emergency_helpline")),
-        app=_clean(dept_data.get("mobile_app")),
-        email=_clean(dept_data.get("email")),
-        office=_clean(dept_data.get("office_address")),
-        hours=_clean(dept_data.get("working_hours")),
-        whatsapp=_clean(dept_data.get("whatsapp")),
-        maps_link=_clean(dept_data.get("maps_link")),
-        official_website=_clean(dept_data.get("official_website")),
+        portal=dept_data.get("portal_url"),
+        helpline=dept_data.get("helpline"),
+        emergency_helpline=dept_data.get("emergency_helpline"),
+        app=dept_data.get("mobile_app"),
+        email=dept_data.get("email"),
+        office=dept_data.get("office_address"),
+        hours=dept_data.get("working_hours"),
+        whatsapp=dept_data.get("whatsapp"),
+        maps_link=dept_data.get("maps_link"),
+        official_website=dept_data.get("official_website"),
         verification_status=dept_data.get("verification_status"),
     )
 

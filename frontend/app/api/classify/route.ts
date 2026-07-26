@@ -1,0 +1,185 @@
+import { NextRequest, NextResponse } from 'next/server';
+import {
+  resolve,
+  resolveWithAlias,
+  getDepartment,
+  getAllIssueIds,
+  getAllCities,
+} from '@/lib/kb';
+import { classifyText, classifyImage } from '@/lib/qwen';
+import { generateComplaint } from '@/lib/complaint';
+import { classifyRequestSchema } from '@/lib/validation';
+import { rateLimit } from '@/lib/rate-limit';
+
+export async function POST(request: NextRequest) {
+  // Rate limiting
+  const ip = request.headers.get('x-forwarded-for') || request.headers.get('x-real-ip') || 'anonymous';
+  const rateLimitResult = rateLimit(ip, { windowMs: 60000, maxRequests: 30 });
+  
+  if (!rateLimitResult.success) {
+    return NextResponse.json(
+      { error: 'Too many requests. Please try again later.' },
+      { 
+        status: 429,
+        headers: {
+          'Retry-After': Math.ceil((rateLimitResult.resetTime - Date.now()) / 1000).toString(),
+        }
+      }
+    );
+  }
+
+  try {
+    const body = await request.json();
+    
+    // Validate input with Zod
+    const validationResult = classifyRequestSchema.safeParse(body);
+    if (!validationResult.success) {
+      return NextResponse.json(
+        { error: 'Invalid input', details: validationResult.error.flatten() },
+        { status: 400 }
+      );
+    }
+    
+    const { text, image_base64, city_hint } = validationResult.data;
+
+    if (!text && !image_base64) {
+      return NextResponse.json(
+        { error: 'Provide at least text or an image to classify.' },
+        { status: 422 }
+      );
+    }
+
+    const issueIds = getAllIssueIds();
+    const cities = getAllCities();
+
+    let extraction;
+    try {
+      if (image_base64) {
+        extraction = await classifyImage(image_base64, text || '', issueIds, cities);
+      } else {
+        extraction = await classifyText(text || '', issueIds, cities);
+      }
+    } catch (error: unknown) {
+      if (error instanceof Error && error.message?.includes('timed out')) {
+        return NextResponse.json(
+          { error: 'AI classification timed out. Please try again.' },
+          { status: 504 }
+        );
+      }
+      return NextResponse.json(
+        { error: 'AI classification failed. Please try again.' },
+        { status: 500 }
+      );
+    }
+
+    const issueId = extraction.issue_id || '';
+    const qwenCity = extraction.city;
+    let city = qwenCity || city_hint || '';
+    const language = extraction.language || 'english';
+    const confidence = extraction.confidence || 0;
+    const userProvidedCity = !!city_hint;
+
+    if (!issueId) {
+      const detail = image_base64
+        ? 'This image does not appear to show a civic issue. Please upload a photo of a civic problem (e.g., pothole, broken road, garbage, water issue, etc.).'
+        : 'Could not identify a civic issue from your description. Please describe a specific civic problem (e.g., broken road, water supply, garbage collection, etc.).';
+      return NextResponse.json({ error: detail }, { status: 422 });
+    }
+
+    if (!city) {
+      return NextResponse.json(
+        { error: 'City could not be determined. Please provide a city_hint in the request.' },
+        { status: 422 }
+      );
+    }
+
+    let issue = resolve(city, issueId);
+
+    if (!issue && confidence < 0.7) {
+      issue = resolveWithAlias(city, issueId);
+    }
+
+    if (!issue && !userProvidedCity) {
+      for (const otherCity of cities) {
+        if (otherCity.toLowerCase() !== city.toLowerCase()) {
+          issue = resolve(otherCity, issueId);
+          if (issue) {
+            city = otherCity;
+            break;
+          }
+        }
+      }
+    }
+
+    if (!issue && !userProvidedCity) {
+      for (const otherCity of cities) {
+        issue = resolveWithAlias(otherCity, issueId);
+        if (issue) {
+          city = otherCity;
+          break;
+        }
+      }
+    }
+
+    if (!issue) {
+      return NextResponse.json(
+        {
+          error: `Issue '${issueId}' not found for city '${city}'. Please verify the city or describe the issue differently.`,
+        },
+        { status: 404 }
+      );
+    }
+
+    const deptData = getDepartment(issue.department_id);
+    if (!deptData) {
+      return NextResponse.json(
+        { error: `Department '${issue.department_id}' not found in knowledge base` },
+        { status: 500 }
+      );
+    }
+
+    const department = {
+      name: deptData.department_name,
+      reason: issue.why_responsible || '',
+      portal: deptData.portal_url,
+      helpline: deptData.helpline,
+      emergency_helpline: deptData.emergency_helpline,
+      app: deptData.mobile_app,
+      email: deptData.email,
+      office: deptData.office_address,
+      hours: deptData.working_hours,
+      whatsapp: deptData.whatsapp,
+      maps_link: deptData.maps_link,
+      official_website: deptData.official_website,
+      verification_status: deptData.verification_status,
+    };
+
+    const complaint = generateComplaint(
+      issue.display_name,
+      city,
+      deptData.department_name,
+      text || ''
+    );
+
+    return NextResponse.json({
+      issue_id: issue.issue_id,
+      issue_display: issue.display_name,
+      city,
+      language,
+      confidence,
+      department,
+      requirements: issue.required_info || [],
+      priority: issue.emergency_priority || 'Medium',
+      tracking: issue.tracking_available || false,
+      escalation: issue.escalation,
+      complaint,
+    });
+  } catch (error: unknown) {
+    const message = error instanceof Error ? error.message : 'Unknown error';
+    console.error('Classify error:', message);
+    return NextResponse.json(
+      { error: 'Internal server error' },
+      { status: 500 }
+    );
+  }
+}

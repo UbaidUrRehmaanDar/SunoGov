@@ -59,13 +59,12 @@ SunoGov answers all of that instantly.
 
 | Layer | Technology |
 |-------|-----------|
-| Frontend | Next.js 14, Tailwind CSS, Framer Motion |
-| Backend | FastAPI (Python 3.11+) |
-| AI | Qwen (text classification + complaint generation) |
+| Frontend + API | Next.js 14 (API Routes), Tailwind CSS, Motion |
+| AI | Zen API (DeepSeek V4 Flash Free — unlimited, no rate limits) |
 | Vision | Qwen Vision (image-based complaint input) |
 | Voice | Web Speech API (browser-native, Urdu supported) |
 | Knowledge Base | Verified JSON (departments, issues, aliases) |
-| Deployment | Vercel (frontend) + Railway (backend) |
+| Deployment | Vercel (all-in-one, always on) |
 
 ---
 
@@ -90,50 +89,54 @@ Qwen handles language understanding. The knowledge base handles all routing deci
 ## Getting Started
 
 ### Prerequisites
-- Python 3.11+
 - Node.js 18+
-- Qwen API key (cloud)
+- Zen API key (free unlimited models from OpenCode)
 
 ### 1. Clone the repo
 
 ```bash
-git clone https://github.com/your-team/sunogov.git
+git clone https://github.com/UbaidUrRehmaanDar/SunoGov.git
 cd sunogov
 ```
 
-### 2. Backend setup
-
-```bash
-cd backend
-python -m venv venv
-source venv/bin/activate        # Windows: venv\Scripts\activate
-pip install -r requirements.txt
-
-cp .env.example .env
-# Add your QWEN_API_KEY to .env
-
-uvicorn main:app --reload
-# Backend running at http://localhost:8000
-```
-
-### 3. Frontend setup
+### 2. Setup
 
 ```bash
 cd frontend
 npm install
 
 cp .env.local.example .env.local
-# Set NEXT_PUBLIC_API_URL=http://localhost:8000
+# Add your ZEN_API_KEY to .env.local
+# Get it from: https://opencode.ai/zen
 
 npm run dev
-# Frontend running at http://localhost:3000
+# Running at http://localhost:3000
+# API at http://localhost:3000/api
+```
+
+Or use the start script from the root:
+```bash
+start.bat    # Windows
 ```
 
 ---
 
 ## API
 
-### `POST /classify`
+All API routes are under `/api`.
+
+### `GET /api/health`
+```json
+{ "status": "ok" }
+```
+
+### `GET /api/cities`
+Returns all supported cities with issue counts.
+
+### `GET /api/issues/[city]`
+Returns all issue types for a specific city.
+
+### `POST /api/classify`
 
 **Request:**
 ```json
@@ -169,9 +172,29 @@ npm run dev
 }
 ```
 
-### `GET /health`
-```json
-{ "status": "ok" }
+### `POST /api/generate-application`
+
+Generates a formal complaint letter using Qwen AI.
+
+---
+
+## Deployment
+
+### Deploy to Vercel (Recommended)
+
+1. Push your code to GitHub
+2. Go to [vercel.com](https://vercel.com) and import your repository
+3. Add environment variable: `ZEN_API_KEY` (get it from https://opencode.ai/zen)
+4. Click Deploy
+
+The app is always on — no sleep issues, no separate backend to manage.
+
+### Alternative: Self-host
+
+```bash
+cd frontend
+npm run build
+npm start
 ```
 
 ---
@@ -180,9 +203,12 @@ npm run dev
 
 ```
 sunogov/
-├── /docs          # PRD, Architecture, Design, Phases, Rules, Memory
-├── /backend       # FastAPI + Qwen integration + JSON knowledge base
-└── /frontend      # Next.js UI
+├── /docs              # Documentation
+├── /frontend          # Next.js app (frontend + API routes)
+│   ├── /app           # Pages and API routes
+│   ├── /lib           # Services (Qwen, KB, complaints)
+│   └── /data          # Knowledge base (JSON)
+└── /backend           # Legacy Python backend (deprecated)
 ```
 
 See [`docs/Architecture.md`](docs/Architecture.md) for the full technical breakdown.

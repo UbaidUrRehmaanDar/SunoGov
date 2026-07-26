@@ -6,9 +6,16 @@
       "department_id": "wasa_lahore",
       "why_responsible": "WASA Lahore is responsible for the sewerage system, including maintenance and repair of sewer lines.",
       "emergency_priority": "High",
-      "required_info": ["Address", "CNIC", "Photos", "Landmark"],
-      "supporting_docs": ["Photos"],
-      "avg_resolution_time": "Not officially published.",
+      "required_info": [
+        "Address",
+        "CNIC",
+        "Photos",
+        "Landmark"
+      ],
+      "supporting_docs": [
+        "Photos"
+      ],
+      "avg_resolution_time": null,
       "tracking_available": true,
       "escalation": "Punjab Chief Minister's Office / Punjab Ombudsman",
       "source": "WASA Lahore, Punjab Safe Cities Authority",
@@ -20,9 +27,16 @@
       "department_id": "wasa_lahore",
       "why_responsible": "WASA Lahore is responsible for clearing sewer blockages to prevent overflow.",
       "emergency_priority": "High",
-      "required_info": ["Address", "CNIC", "Photos", "Landmark"],
-      "supporting_docs": ["Photos"],
-      "avg_resolution_time": "Not officially published.",
+      "required_info": [
+        "Address",
+        "CNIC",
+        "Photos",
+        "Landmark"
+      ],
+      "supporting_docs": [
+        "Photos"
+      ],
+      "avg_resolution_time": null,
       "tracking_available": true,
       "escalation": "Punjab Chief Minister's Office / Punjab Ombudsman",
       "source": "WASA Lahore, Punjab Safe Cities Authority",
@@ -34,9 +48,16 @@
       "department_id": "wasa_lahore",
       "why_responsible": "WASA Lahore is responsible for maintaining manholes and preventing overflow.",
       "emergency_priority": "High",
-      "required_info": ["Address", "CNIC", "Photos", "Landmark"],
-      "supporting_docs": ["Photos"],
-      "avg_resolution_time": "Not officially published.",
+      "required_info": [
+        "Address",
+        "CNIC",
+        "Photos",
+        "Landmark"
+      ],
+      "supporting_docs": [
+        "Photos"
+      ],
+      "avg_resolution_time": null,
       "tracking_available": true,
       "escalation": "Punjab Chief Minister's Office / Punjab Ombudsman",
       "source": "WASA Lahore, Punjab Safe Cities Authority",
@@ -48,9 +69,18 @@
       "department_id": "wasa_lahore",
       "why_responsible": "WASA Lahore is responsible for providing clean drinking water and maintaining supply.",
       "emergency_priority": "High",
-      "required_info": ["Address", "CNIC", "Consumer ID", "Photos", "Landmark"],
-      "supporting_docs": ["Photos", "Water Bill"],
-      "avg_resolution_time": "Not officially published.",
+      "required_info": [
+        "Address",
+        "CNIC",
+        "Consumer ID",
+        "Photos",
+        "Landmark"
+      ],
+      "supporting_docs": [
+        "Photos",
+        "Water Bill"
+      ],
+      "avg_resolution_time": null,
       "tracking_available": true,
       "escalation": "Punjab Chief Minister's Office / Punjab Ombudsman",
       "source": "WASA Lahore, Punjab Safe Cities Authority",
@@ -62,9 +92,16 @@
       "department_id": "wasa_lahore",
       "why_responsible": "WASA Lahore is responsible for repairing leaks in the water supply network.",
       "emergency_priority": "High",
-      "required_info": ["Address", "CNIC", "Photos", "Landmark"],
-      "supporting_docs": ["Photos"],
-      "avg_resolution_time": "Not officially published.",
+      "required_info": [
+        "Address",
+        "CNIC",
+        "Photos",
+        "Landmark"
+      ],
+      "supporting_docs": [
+        "Photos"
+      ],
+      "avg_resolution_time": null,
       "tracking_available": true,
       "escalation": "Punjab Chief Minister's Office / Punjab Ombudsman",
       "source": "WASA Lahore, Punjab Safe Cities Authority",
@@ -76,9 +113,18 @@
       "department_id": "wasa_lahore",
       "why_responsible": "WASA Lahore manages distribution and maintains adequate pressure.",
       "emergency_priority": "Medium",
-      "required_info": ["Address", "CNIC", "Consumer ID", "Photos", "Landmark"],
-      "supporting_docs": ["Photos", "Water Bill"],
-      "avg_resolution_time": "Not officially published.",
+      "required_info": [
+        "Address",
+        "CNIC",
+        "Consumer ID",
+        "Photos",
+        "Landmark"
+      ],
+      "supporting_docs": [
+        "Photos",
+        "Water Bill"
+      ],
+      "avg_resolution_time": null,
       "tracking_available": true,
       "escalation": "Punjab Chief Minister's Office / Punjab Ombudsman",
       "source": "WASA Lahore, Punjab Safe Cities Authority",
@@ -90,9 +136,16 @@
       "department_id": "wasa_lahore",
       "why_responsible": "WASA Lahore repairs and maintains the water pipeline network.",
       "emergency_priority": "High",
-      "required_info": ["Address", "CNIC", "Photos", "Landmark"],
-      "supporting_docs": ["Photos"],
-      "avg_resolution_time": "Not officially published.",
+      "required_info": [
+        "Address",
+        "CNIC",
+        "Photos",
+        "Landmark"
+      ],
+      "supporting_docs": [
+        "Photos"
+      ],
+      "avg_resolution_time": null,
       "tracking_available": true,
       "escalation": "Punjab Chief Minister's Office / Punjab Ombudsman",
       "source": "WASA Lahore, Punjab Safe Cities Authority",
@@ -104,9 +157,16 @@
       "department_id": "lwmc",
       "why_responsible": "LWMC is responsible for solid waste management, including garbage collection.",
       "emergency_priority": "High",
-      "required_info": ["Address", "CNIC", "Photos", "Landmark"],
-      "supporting_docs": ["Photos"],
-      "avg_resolution_time": "Not officially published.",
+      "required_info": [
+        "Address",
+        "CNIC",
+        "Photos",
+        "Landmark"
+      ],
+      "supporting_docs": [
+        "Photos"
+      ],
+      "avg_resolution_time": null,
       "tracking_available": true,
       "escalation": "Punjab Chief Minister's Office / Punjab Ombudsman",
       "source": "LWMC, Punjab Safe Cities Authority",
@@ -118,9 +178,17 @@
       "department_id": "lwmc",
       "why_responsible": "LWMC manages waste and enforces regulations against illegal dumping.",
       "emergency_priority": "Medium",
-      "required_info": ["Address", "CNIC", "Photos", "Landmark"],
-      "supporting_docs": ["Photos", "Videos"],
-      "avg_resolution_time": "Not officially published.",
+      "required_info": [
+        "Address",
+        "CNIC",
+        "Photos",
+        "Landmark"
+      ],
+      "supporting_docs": [
+        "Photos",
+        "Videos"
+      ],
+      "avg_resolution_time": null,
       "tracking_available": true,
       "escalation": "Punjab Chief Minister's Office / Punjab Ombudsman",
       "source": "LWMC, Punjab Safe Cities Authority",
@@ -132,9 +200,16 @@
       "department_id": "lda",
       "why_responsible": "LDA is responsible for construction and maintenance of roads.",
       "emergency_priority": "High",
-      "required_info": ["Address", "CNIC", "Photos", "Landmark"],
-      "supporting_docs": ["Photos"],
-      "avg_resolution_time": "Not officially published.",
+      "required_info": [
+        "Address",
+        "CNIC",
+        "Photos",
+        "Landmark"
+      ],
+      "supporting_docs": [
+        "Photos"
+      ],
+      "avg_resolution_time": null,
       "tracking_available": true,
       "escalation": "Punjab Chief Minister's Office / Punjab Ombudsman",
       "source": "LDA, Punjab Safe Cities Authority",
@@ -146,9 +221,16 @@
       "department_id": "lda",
       "why_responsible": "LDA fills potholes as part of road maintenance.",
       "emergency_priority": "High",
-      "required_info": ["Address", "CNIC", "Photos", "Landmark"],
-      "supporting_docs": ["Photos"],
-      "avg_resolution_time": "Not officially published.",
+      "required_info": [
+        "Address",
+        "CNIC",
+        "Photos",
+        "Landmark"
+      ],
+      "supporting_docs": [
+        "Photos"
+      ],
+      "avg_resolution_time": null,
       "tracking_available": true,
       "escalation": "Punjab Chief Minister's Office / Punjab Ombudsman",
       "source": "LDA, Punjab Safe Cities Authority",
@@ -160,9 +242,16 @@
       "department_id": "lda",
       "why_responsible": "LDA maintains footpaths in Lahore.",
       "emergency_priority": "Medium",
-      "required_info": ["Address", "CNIC", "Photos", "Landmark"],
-      "supporting_docs": ["Photos"],
-      "avg_resolution_time": "Not officially published.",
+      "required_info": [
+        "Address",
+        "CNIC",
+        "Photos",
+        "Landmark"
+      ],
+      "supporting_docs": [
+        "Photos"
+      ],
+      "avg_resolution_time": null,
       "tracking_available": true,
       "escalation": "Punjab Chief Minister's Office / Punjab Ombudsman",
       "source": "LDA, Punjab Safe Cities Authority",
@@ -174,9 +263,16 @@
       "department_id": "lda",
       "why_responsible": "LDA is responsible for street light infrastructure.",
       "emergency_priority": "Medium",
-      "required_info": ["Address", "CNIC", "Photos", "Landmark"],
-      "supporting_docs": ["Photos"],
-      "avg_resolution_time": "Not officially published.",
+      "required_info": [
+        "Address",
+        "CNIC",
+        "Photos",
+        "Landmark"
+      ],
+      "supporting_docs": [
+        "Photos"
+      ],
+      "avg_resolution_time": null,
       "tracking_available": true,
       "escalation": "Punjab Chief Minister's Office / Punjab Ombudsman",
       "source": "LDA, Punjab Safe Cities Authority",
@@ -188,9 +284,16 @@
       "department_id": "lda",
       "why_responsible": "Traffic Police and PSCA maintain traffic signals.",
       "emergency_priority": "High",
-      "required_info": ["Address", "CNIC", "Photos", "Landmark"],
-      "supporting_docs": ["Photos"],
-      "avg_resolution_time": "Not officially published.",
+      "required_info": [
+        "Address",
+        "CNIC",
+        "Photos",
+        "Landmark"
+      ],
+      "supporting_docs": [
+        "Photos"
+      ],
+      "avg_resolution_time": null,
       "tracking_available": true,
       "escalation": "Punjab Chief Minister's Office / Punjab Ombudsman",
       "source": "Lahore Traffic Police, PSCA",
@@ -202,9 +305,18 @@
       "department_id": "lda",
       "why_responsible": "LDA enforces land use and removes encroachments.",
       "emergency_priority": "Medium",
-      "required_info": ["Address", "CNIC", "Photos", "Landmark"],
-      "supporting_docs": ["Photos", "Videos", "Property Documents"],
-      "avg_resolution_time": "Not officially published.",
+      "required_info": [
+        "Address",
+        "CNIC",
+        "Photos",
+        "Landmark"
+      ],
+      "supporting_docs": [
+        "Photos",
+        "Videos",
+        "Property Documents"
+      ],
+      "avg_resolution_time": null,
       "tracking_available": true,
       "escalation": "Punjab Chief Minister's Office / Punjab Ombudsman",
       "source": "LDA, Punjab Safe Cities Authority",
@@ -216,9 +328,16 @@
       "department_id": "lda",
       "why_responsible": "LDA and PHA remove fallen trees from public spaces.",
       "emergency_priority": "High",
-      "required_info": ["Address", "CNIC", "Photos", "Landmark"],
-      "supporting_docs": ["Photos"],
-      "avg_resolution_time": "Not officially published.",
+      "required_info": [
+        "Address",
+        "CNIC",
+        "Photos",
+        "Landmark"
+      ],
+      "supporting_docs": [
+        "Photos"
+      ],
+      "avg_resolution_time": null,
       "tracking_available": true,
       "escalation": "Punjab Chief Minister's Office / Punjab Ombudsman",
       "source": "LDA, PHA, Punjab Safe Cities Authority",
@@ -230,9 +349,16 @@
       "department_id": "lwmc",
       "why_responsible": "LWMC disposes of dead animals to maintain public health.",
       "emergency_priority": "High",
-      "required_info": ["Address", "CNIC", "Photos", "Landmark"],
-      "supporting_docs": ["Photos"],
-      "avg_resolution_time": "Not officially published.",
+      "required_info": [
+        "Address",
+        "CNIC",
+        "Photos",
+        "Landmark"
+      ],
+      "supporting_docs": [
+        "Photos"
+      ],
+      "avg_resolution_time": null,
       "tracking_available": true,
       "escalation": "Punjab Chief Minister's Office / Punjab Ombudsman",
       "source": "LWMC, Punjab Safe Cities Authority",
@@ -244,9 +370,16 @@
       "department_id": "wasa_lahore",
       "why_responsible": "WASA Lahore cleans and maintains the city's drainage system.",
       "emergency_priority": "High",
-      "required_info": ["Address", "CNIC", "Photos", "Landmark"],
-      "supporting_docs": ["Photos"],
-      "avg_resolution_time": "Not officially published.",
+      "required_info": [
+        "Address",
+        "CNIC",
+        "Photos",
+        "Landmark"
+      ],
+      "supporting_docs": [
+        "Photos"
+      ],
+      "avg_resolution_time": null,
       "tracking_available": true,
       "escalation": "Punjab Chief Minister's Office / Punjab Ombudsman",
       "source": "WASA Lahore, Punjab Safe Cities Authority",
@@ -258,9 +391,18 @@
       "department_id": "lda",
       "why_responsible": "LDA enforces building codes and regulates construction.",
       "emergency_priority": "Medium",
-      "required_info": ["Address", "CNIC", "Photos", "Landmark"],
-      "supporting_docs": ["Photos", "Videos", "Property Documents"],
-      "avg_resolution_time": "Not officially published.",
+      "required_info": [
+        "Address",
+        "CNIC",
+        "Photos",
+        "Landmark"
+      ],
+      "supporting_docs": [
+        "Photos",
+        "Videos",
+        "Property Documents"
+      ],
+      "avg_resolution_time": null,
       "tracking_available": true,
       "escalation": "Punjab Chief Minister's Office / Punjab Ombudsman",
       "source": "LDA, Punjab Safe Cities Authority",
@@ -272,9 +414,18 @@
       "department_id": "lda",
       "why_responsible": "LDA ensures building safety and compliance with standards.",
       "emergency_priority": "High",
-      "required_info": ["Address", "CNIC", "Photos", "Landmark"],
-      "supporting_docs": ["Photos", "Videos", "Property Documents"],
-      "avg_resolution_time": "Not officially published.",
+      "required_info": [
+        "Address",
+        "CNIC",
+        "Photos",
+        "Landmark"
+      ],
+      "supporting_docs": [
+        "Photos",
+        "Videos",
+        "Property Documents"
+      ],
+      "avg_resolution_time": null,
       "tracking_available": true,
       "escalation": "Punjab Chief Minister's Office / Punjab Ombudsman",
       "source": "LDA, Punjab Safe Cities Authority",
@@ -286,9 +437,16 @@
       "department_id": "lda",
       "why_responsible": "PHA Lahore maintains public parks.",
       "emergency_priority": "Low",
-      "required_info": ["Address", "CNIC", "Photos", "Landmark"],
-      "supporting_docs": ["Photos"],
-      "avg_resolution_time": "Not officially published.",
+      "required_info": [
+        "Address",
+        "CNIC",
+        "Photos",
+        "Landmark"
+      ],
+      "supporting_docs": [
+        "Photos"
+      ],
+      "avg_resolution_time": null,
       "tracking_available": true,
       "escalation": "Punjab Chief Minister's Office / Punjab Ombudsman",
       "source": "PHA Lahore, Punjab Safe Cities Authority",
@@ -300,9 +458,16 @@
       "department_id": "lwmc",
       "why_responsible": "LWMC maintains cleanliness of public toilets.",
       "emergency_priority": "Medium",
-      "required_info": ["Address", "CNIC", "Photos", "Landmark"],
-      "supporting_docs": ["Photos"],
-      "avg_resolution_time": "Not officially published.",
+      "required_info": [
+        "Address",
+        "CNIC",
+        "Photos",
+        "Landmark"
+      ],
+      "supporting_docs": [
+        "Photos"
+      ],
+      "avg_resolution_time": null,
       "tracking_available": true,
       "escalation": "Punjab Chief Minister's Office / Punjab Ombudsman",
       "source": "LWMC, Punjab Safe Cities Authority",
@@ -314,9 +479,19 @@
       "department_id": "lesco",
       "why_responsible": "LESCO distributes electricity and handles outages.",
       "emergency_priority": "High",
-      "required_info": ["Address", "CNIC", "Consumer ID", "Meter Number", "Photos", "Landmark"],
-      "supporting_docs": ["Photos", "Electricity Bill"],
-      "avg_resolution_time": "Not officially published.",
+      "required_info": [
+        "Address",
+        "CNIC",
+        "Consumer ID",
+        "Meter Number",
+        "Photos",
+        "Landmark"
+      ],
+      "supporting_docs": [
+        "Photos",
+        "Electricity Bill"
+      ],
+      "avg_resolution_time": null,
       "tracking_available": true,
       "escalation": "Punjab Chief Minister's Office / Punjab Ombudsman / NEPRA",
       "source": "LESCO, Punjab Safe Cities Authority",
@@ -328,9 +503,16 @@
       "department_id": "lesco",
       "why_responsible": "LESCO maintains electrical safety, including exposed wires.",
       "emergency_priority": "High",
-      "required_info": ["Address", "CNIC", "Photos", "Landmark"],
-      "supporting_docs": ["Photos"],
-      "avg_resolution_time": "Not officially published.",
+      "required_info": [
+        "Address",
+        "CNIC",
+        "Photos",
+        "Landmark"
+      ],
+      "supporting_docs": [
+        "Photos"
+      ],
+      "avg_resolution_time": null,
       "tracking_available": true,
       "escalation": "Punjab Chief Minister's Office / Punjab Ombudsman / NEPRA",
       "source": "LESCO, Punjab Safe Cities Authority",
@@ -342,9 +524,17 @@
       "department_id": "sngpl",
       "why_responsible": "SNGPL distributes natural gas and addresses leakage emergencies.",
       "emergency_priority": "High",
-      "required_info": ["Address", "CNIC", "Photos", "Landmark"],
-      "supporting_docs": ["Photos", "Gas Bill"],
-      "avg_resolution_time": "Not officially published.",
+      "required_info": [
+        "Address",
+        "CNIC",
+        "Photos",
+        "Landmark"
+      ],
+      "supporting_docs": [
+        "Photos",
+        "Gas Bill"
+      ],
+      "avg_resolution_time": null,
       "tracking_available": true,
       "escalation": "Punjab Chief Minister's Office / Punjab Ombudsman / OGRA",
       "source": "SNGPL, Punjab Safe Cities Authority",
@@ -356,9 +546,18 @@
       "department_id": "sngpl",
       "why_responsible": "SNGPL maintains gas supply and addresses disruptions.",
       "emergency_priority": "High",
-      "required_info": ["Address", "CNIC", "Consumer ID", "Photos", "Landmark"],
-      "supporting_docs": ["Photos", "Gas Bill"],
-      "avg_resolution_time": "Not officially published.",
+      "required_info": [
+        "Address",
+        "CNIC",
+        "Consumer ID",
+        "Photos",
+        "Landmark"
+      ],
+      "supporting_docs": [
+        "Photos",
+        "Gas Bill"
+      ],
+      "avg_resolution_time": null,
       "tracking_available": true,
       "escalation": "Punjab Chief Minister's Office / Punjab Ombudsman / OGRA",
       "source": "SNGPL, Punjab Safe Cities Authority",
@@ -370,9 +569,17 @@
       "department_id": "epd_punjab",
       "why_responsible": "EPD Punjab monitors and controls air pollution.",
       "emergency_priority": "Medium",
-      "required_info": ["Address", "CNIC", "Photos", "Landmark"],
-      "supporting_docs": ["Photos", "Videos"],
-      "avg_resolution_time": "Not officially published.",
+      "required_info": [
+        "Address",
+        "CNIC",
+        "Photos",
+        "Landmark"
+      ],
+      "supporting_docs": [
+        "Photos",
+        "Videos"
+      ],
+      "avg_resolution_time": null,
       "tracking_available": true,
       "escalation": "Punjab Chief Minister's Office / Punjab Ombudsman",
       "source": "EPD Punjab, Punjab Safe Cities Authority",
@@ -384,9 +591,17 @@
       "department_id": "epd_punjab",
       "why_responsible": "EPD Punjab controls noise pollution; Police enforce ordinances.",
       "emergency_priority": "Medium",
-      "required_info": ["Address", "CNIC", "Photos", "Landmark"],
-      "supporting_docs": ["Photos", "Videos"],
-      "avg_resolution_time": "Not officially published.",
+      "required_info": [
+        "Address",
+        "CNIC",
+        "Photos",
+        "Landmark"
+      ],
+      "supporting_docs": [
+        "Photos",
+        "Videos"
+      ],
+      "avg_resolution_time": null,
       "tracking_available": true,
       "escalation": "Punjab Chief Minister's Office / Punjab Ombudsman",
       "source": "EPD Punjab, Punjab Police, Punjab Safe Cities Authority",
@@ -398,9 +613,17 @@
       "department_id": "epd_punjab",
       "why_responsible": "EPD Punjab regulates industrial emissions.",
       "emergency_priority": "Medium",
-      "required_info": ["Address", "CNIC", "Photos", "Landmark"],
-      "supporting_docs": ["Photos", "Videos"],
-      "avg_resolution_time": "Not officially published.",
+      "required_info": [
+        "Address",
+        "CNIC",
+        "Photos",
+        "Landmark"
+      ],
+      "supporting_docs": [
+        "Photos",
+        "Videos"
+      ],
+      "avg_resolution_time": null,
       "tracking_available": true,
       "escalation": "Punjab Chief Minister's Office / Punjab Ombudsman",
       "source": "EPD Punjab, Punjab Safe Cities Authority",
@@ -412,9 +635,17 @@
       "department_id": "epd_punjab",
       "why_responsible": "EPD Punjab monitors water quality; WASA treats wastewater.",
       "emergency_priority": "Medium",
-      "required_info": ["Address", "CNIC", "Photos", "Landmark"],
-      "supporting_docs": ["Photos", "Videos"],
-      "avg_resolution_time": "Not officially published.",
+      "required_info": [
+        "Address",
+        "CNIC",
+        "Photos",
+        "Landmark"
+      ],
+      "supporting_docs": [
+        "Photos",
+        "Videos"
+      ],
+      "avg_resolution_time": null,
       "tracking_available": true,
       "escalation": "Punjab Chief Minister's Office / Punjab Ombudsman",
       "source": "EPD Punjab, WASA Lahore, Punjab Safe Cities Authority",
@@ -426,9 +657,17 @@
       "department_id": "lda",
       "why_responsible": "LDA enforces safety regulations at construction sites.",
       "emergency_priority": "High",
-      "required_info": ["Address", "CNIC", "Photos", "Landmark"],
-      "supporting_docs": ["Photos", "Videos"],
-      "avg_resolution_time": "Not officially published.",
+      "required_info": [
+        "Address",
+        "CNIC",
+        "Photos",
+        "Landmark"
+      ],
+      "supporting_docs": [
+        "Photos",
+        "Videos"
+      ],
+      "avg_resolution_time": null,
       "tracking_available": true,
       "escalation": "Punjab Chief Minister's Office / Punjab Ombudsman",
       "source": "LDA, Punjab Safe Cities Authority",
@@ -440,9 +679,16 @@
       "department_id": "lwmc",
       "why_responsible": "LWMC controls stray animals; Livestock handles animal health.",
       "emergency_priority": "Medium",
-      "required_info": ["Address", "CNIC", "Photos", "Landmark"],
-      "supporting_docs": ["Photos"],
-      "avg_resolution_time": "Not officially published.",
+      "required_info": [
+        "Address",
+        "CNIC",
+        "Photos",
+        "Landmark"
+      ],
+      "supporting_docs": [
+        "Photos"
+      ],
+      "avg_resolution_time": null,
       "tracking_available": true,
       "escalation": "Punjab Chief Minister's Office / Punjab Ombudsman",
       "source": "LWMC, Livestock Department, Punjab Safe Cities Authority",
@@ -454,9 +700,17 @@
       "department_id": "wasa_lahore",
       "why_responsible": "WASA manages drainage; PDMA coordinates disaster response.",
       "emergency_priority": "High",
-      "required_info": ["Address", "CNIC", "Photos", "Landmark"],
-      "supporting_docs": ["Photos", "Videos"],
-      "avg_resolution_time": "Not officially published.",
+      "required_info": [
+        "Address",
+        "CNIC",
+        "Photos",
+        "Landmark"
+      ],
+      "supporting_docs": [
+        "Photos",
+        "Videos"
+      ],
+      "avg_resolution_time": null,
       "tracking_available": true,
       "escalation": "Punjab Chief Minister's Office / Punjab Ombudsman",
       "source": "WASA Lahore, PDMA, Punjab Safe Cities Authority",
@@ -468,9 +722,16 @@
       "department_id": "wasa_lahore",
       "why_responsible": "WASA Lahore maintains the stormwater drainage system.",
       "emergency_priority": "High",
-      "required_info": ["Address", "CNIC", "Photos", "Landmark"],
-      "supporting_docs": ["Photos"],
-      "avg_resolution_time": "Not officially published.",
+      "required_info": [
+        "Address",
+        "CNIC",
+        "Photos",
+        "Landmark"
+      ],
+      "supporting_docs": [
+        "Photos"
+      ],
+      "avg_resolution_time": null,
       "tracking_available": true,
       "escalation": "Punjab Chief Minister's Office / Punjab Ombudsman",
       "source": "WASA Lahore, Punjab Safe Cities Authority",
@@ -482,9 +743,18 @@
       "department_id": "lda",
       "why_responsible": "PMTA and LTC manage public transport services.",
       "emergency_priority": "Medium",
-      "required_info": ["Address", "CNIC", "Photos", "Landmark", "Bus/Vehicle Number"],
-      "supporting_docs": ["Photos", "Videos"],
-      "avg_resolution_time": "Not officially published.",
+      "required_info": [
+        "Address",
+        "CNIC",
+        "Photos",
+        "Landmark",
+        "Bus/Vehicle Number"
+      ],
+      "supporting_docs": [
+        "Photos",
+        "Videos"
+      ],
+      "avg_resolution_time": null,
       "tracking_available": true,
       "escalation": "Punjab Chief Minister's Office / Punjab Ombudsman",
       "source": "PMTA, LTC, Punjab Safe Cities Authority",
@@ -496,9 +766,18 @@
       "department_id": "epd_punjab",
       "why_responsible": "PSHD Punjab administers and ensures quality of government hospitals.",
       "emergency_priority": "High",
-      "required_info": ["Address", "CNIC", "Photos", "Landmark", "Hospital Name"],
-      "supporting_docs": ["Photos", "Medical Records"],
-      "avg_resolution_time": "Not officially published.",
+      "required_info": [
+        "Address",
+        "CNIC",
+        "Photos",
+        "Landmark",
+        "Hospital Name"
+      ],
+      "supporting_docs": [
+        "Photos",
+        "Medical Records"
+      ],
+      "avg_resolution_time": null,
       "tracking_available": true,
       "escalation": "Punjab Chief Minister's Office / Punjab Ombudsman",
       "source": "PSHD Punjab, Punjab Safe Cities Authority",
@@ -510,9 +789,17 @@
       "department_id": "epd_punjab",
       "why_responsible": "SED Punjab administers and ensures quality of government schools.",
       "emergency_priority": "Medium",
-      "required_info": ["Address", "CNIC", "Photos", "Landmark", "School Name"],
-      "supporting_docs": ["Photos"],
-      "avg_resolution_time": "Not officially published.",
+      "required_info": [
+        "Address",
+        "CNIC",
+        "Photos",
+        "Landmark",
+        "School Name"
+      ],
+      "supporting_docs": [
+        "Photos"
+      ],
+      "avg_resolution_time": null,
       "tracking_available": true,
       "escalation": "Punjab Chief Minister's Office / Punjab Ombudsman",
       "source": "SED Punjab, Punjab Safe Cities Authority",
@@ -524,9 +811,17 @@
       "department_id": "pitb",
       "why_responsible": "PITB manages the digital system; NADRA issues the certificate.",
       "emergency_priority": "Low",
-      "required_info": ["CNIC", "Child's Name", "Date of Birth", "Hospital Name"],
-      "supporting_docs": ["Hospital Birth Record", "Parents' CNICs"],
-      "avg_resolution_time": "Not officially published.",
+      "required_info": [
+        "CNIC",
+        "Child's Name",
+        "Date of Birth",
+        "Hospital Name"
+      ],
+      "supporting_docs": [
+        "Hospital Birth Record",
+        "Parents' CNICs"
+      ],
+      "avg_resolution_time": null,
       "tracking_available": true,
       "escalation": "Punjab Chief Minister's Office / Punjab Ombudsman",
       "source": "PITB, NADRA, Punjab Safe Cities Authority",
@@ -538,9 +833,17 @@
       "department_id": "pitb",
       "why_responsible": "PITB manages the digital system; NADRA issues the certificate.",
       "emergency_priority": "Low",
-      "required_info": ["CNIC", "Deceased's Name", "Date of Death", "Hospital Name"],
-      "supporting_docs": ["Hospital Death Record", "CNIC of deceased"],
-      "avg_resolution_time": "Not officially published.",
+      "required_info": [
+        "CNIC",
+        "Deceased's Name",
+        "Date of Death",
+        "Hospital Name"
+      ],
+      "supporting_docs": [
+        "Hospital Death Record",
+        "CNIC of deceased"
+      ],
+      "avg_resolution_time": null,
       "tracking_available": true,
       "escalation": "Punjab Chief Minister's Office / Punjab Ombudsman",
       "source": "PITB, NADRA, Punjab Safe Cities Authority",
@@ -552,9 +855,16 @@
       "department_id": "pitb",
       "why_responsible": "PITB manages the digital system; NADRA issues the certificate.",
       "emergency_priority": "Low",
-      "required_info": ["CNIC", "Address", "Father's Name"],
-      "supporting_docs": ["CNIC", "Proof of Address"],
-      "avg_resolution_time": "Not officially published.",
+      "required_info": [
+        "CNIC",
+        "Address",
+        "Father's Name"
+      ],
+      "supporting_docs": [
+        "CNIC",
+        "Proof of Address"
+      ],
+      "avg_resolution_time": null,
       "tracking_available": true,
       "escalation": "Punjab Chief Minister's Office / Punjab Ombudsman",
       "source": "PITB, NADRA, Punjab Safe Cities Authority",
@@ -566,9 +876,16 @@
       "department_id": "excise_punjab",
       "why_responsible": "Excise and Taxation Department assesses and collects property tax.",
       "emergency_priority": "Low",
-      "required_info": ["CNIC", "Property Address", "Property Tax ID"],
-      "supporting_docs": ["Property Tax Challan", "Property Documents"],
-      "avg_resolution_time": "Not officially published.",
+      "required_info": [
+        "CNIC",
+        "Property Address",
+        "Property Tax ID"
+      ],
+      "supporting_docs": [
+        "Property Tax Challan",
+        "Property Documents"
+      ],
+      "avg_resolution_time": null,
       "tracking_available": true,
       "escalation": "Punjab Chief Minister's Office / Punjab Ombudsman",
       "source": "Excise and Taxation Department, Punjab Safe Cities Authority",
@@ -580,9 +897,16 @@
       "department_id": "lwmc",
       "why_responsible": "LWMC is responsible for city sanitation and cleanliness.",
       "emergency_priority": "High",
-      "required_info": ["Address", "CNIC", "Photos", "Landmark"],
-      "supporting_docs": ["Photos"],
-      "avg_resolution_time": "Not officially published.",
+      "required_info": [
+        "Address",
+        "CNIC",
+        "Photos",
+        "Landmark"
+      ],
+      "supporting_docs": [
+        "Photos"
+      ],
+      "avg_resolution_time": null,
       "tracking_available": true,
       "escalation": "Punjab Chief Minister's Office / Punjab Ombudsman",
       "source": "LWMC, Punjab Safe Cities Authority",
@@ -596,9 +920,16 @@
       "department_id": "kwsb",
       "why_responsible": "KWSB is responsible for the sewerage system in Karachi.",
       "emergency_priority": "High",
-      "required_info": ["Address", "CNIC", "Photos", "Landmark"],
-      "supporting_docs": ["Photos"],
-      "avg_resolution_time": "Not officially published.",
+      "required_info": [
+        "Address",
+        "CNIC",
+        "Photos",
+        "Landmark"
+      ],
+      "supporting_docs": [
+        "Photos"
+      ],
+      "avg_resolution_time": null,
       "tracking_available": true,
       "escalation": "Sindh Chief Minister's Office / Sindh Ombudsman",
       "source": "KWSB, Commissioner Karachi website",
@@ -610,9 +941,16 @@
       "department_id": "kmc",
       "why_responsible": "KMC manages solid waste collection and disposal.",
       "emergency_priority": "High",
-      "required_info": ["Address", "CNIC", "Photos", "Landmark"],
-      "supporting_docs": ["Photos"],
-      "avg_resolution_time": "Not officially published.",
+      "required_info": [
+        "Address",
+        "CNIC",
+        "Photos",
+        "Landmark"
+      ],
+      "supporting_docs": [
+        "Photos"
+      ],
+      "avg_resolution_time": null,
       "tracking_available": true,
       "escalation": "Sindh Chief Minister's Office / Sindh Ombudsman",
       "source": "KMC website, Pakistan Citizen Portal",
@@ -624,9 +962,16 @@
       "department_id": "kmc",
       "why_responsible": "KMC and Sindh Works maintain roads.",
       "emergency_priority": "High",
-      "required_info": ["Address", "CNIC", "Photos", "Landmark"],
-      "supporting_docs": ["Photos"],
-      "avg_resolution_time": "Not officially published.",
+      "required_info": [
+        "Address",
+        "CNIC",
+        "Photos",
+        "Landmark"
+      ],
+      "supporting_docs": [
+        "Photos"
+      ],
+      "avg_resolution_time": null,
       "tracking_available": true,
       "escalation": "Sindh Chief Minister's Office / Sindh Ombudsman",
       "source": "KMC website, Pakistan Citizen Portal",
@@ -638,9 +983,19 @@
       "department_id": "kelectric",
       "why_responsible": "K-Electric distributes power and handles outages.",
       "emergency_priority": "High",
-      "required_info": ["Address", "CNIC", "Consumer ID", "Meter Number", "Photos", "Landmark"],
-      "supporting_docs": ["Photos", "Electricity Bill"],
-      "avg_resolution_time": "Not officially published.",
+      "required_info": [
+        "Address",
+        "CNIC",
+        "Consumer ID",
+        "Meter Number",
+        "Photos",
+        "Landmark"
+      ],
+      "supporting_docs": [
+        "Photos",
+        "Electricity Bill"
+      ],
+      "avg_resolution_time": null,
       "tracking_available": true,
       "escalation": "Sindh Chief Minister's Office / Sindh Ombudsman / NEPRA",
       "source": "K-Electric, Pakistan Citizen Portal",
@@ -652,9 +1007,17 @@
       "department_id": "ssgc",
       "why_responsible": "SSGC distributes gas and handles emergencies.",
       "emergency_priority": "High",
-      "required_info": ["Address", "CNIC", "Photos", "Landmark"],
-      "supporting_docs": ["Photos", "Gas Bill"],
-      "avg_resolution_time": "Not officially published.",
+      "required_info": [
+        "Address",
+        "CNIC",
+        "Photos",
+        "Landmark"
+      ],
+      "supporting_docs": [
+        "Photos",
+        "Gas Bill"
+      ],
+      "avg_resolution_time": null,
       "tracking_available": true,
       "escalation": "Sindh Chief Minister's Office / Sindh Ombudsman / OGRA",
       "source": "SSGC, Pakistan Citizen Portal",
@@ -668,9 +1031,16 @@
       "department_id": "cda",
       "why_responsible": "CDA is responsible for the sewerage system in Islamabad.",
       "emergency_priority": "High",
-      "required_info": ["Address", "CNIC", "Photos", "Landmark"],
-      "supporting_docs": ["Photos"],
-      "avg_resolution_time": "Not officially published.",
+      "required_info": [
+        "Address",
+        "CNIC",
+        "Photos",
+        "Landmark"
+      ],
+      "supporting_docs": [
+        "Photos"
+      ],
+      "avg_resolution_time": null,
       "tracking_available": true,
       "escalation": "Prime Minister's Office / Wafaqi Mohtasib",
       "source": "CDA website, CDA complaint system",
@@ -682,9 +1052,16 @@
       "department_id": "cda",
       "why_responsible": "CDA manages solid waste in Islamabad.",
       "emergency_priority": "High",
-      "required_info": ["Address", "CNIC", "Photos", "Landmark"],
-      "supporting_docs": ["Photos"],
-      "avg_resolution_time": "Not officially published.",
+      "required_info": [
+        "Address",
+        "CNIC",
+        "Photos",
+        "Landmark"
+      ],
+      "supporting_docs": [
+        "Photos"
+      ],
+      "avg_resolution_time": null,
       "tracking_available": true,
       "escalation": "Prime Minister's Office / Wafaqi Mohtasib",
       "source": "CDA website, CDA complaint system",
@@ -696,9 +1073,16 @@
       "department_id": "cda",
       "why_responsible": "CDA constructs and maintains roads.",
       "emergency_priority": "High",
-      "required_info": ["Address", "CNIC", "Photos", "Landmark"],
-      "supporting_docs": ["Photos"],
-      "avg_resolution_time": "Not officially published.",
+      "required_info": [
+        "Address",
+        "CNIC",
+        "Photos",
+        "Landmark"
+      ],
+      "supporting_docs": [
+        "Photos"
+      ],
+      "avg_resolution_time": null,
       "tracking_available": true,
       "escalation": "Prime Minister's Office / Wafaqi Mohtasib",
       "source": "CDA website, CDA complaint system",
@@ -710,9 +1094,19 @@
       "department_id": "iesco",
       "why_responsible": "IESCO distributes electricity and handles outages.",
       "emergency_priority": "High",
-      "required_info": ["Address", "CNIC", "Consumer ID", "Meter Number", "Photos", "Landmark"],
-      "supporting_docs": ["Photos", "Electricity Bill"],
-      "avg_resolution_time": "Not officially published.",
+      "required_info": [
+        "Address",
+        "CNIC",
+        "Consumer ID",
+        "Meter Number",
+        "Photos",
+        "Landmark"
+      ],
+      "supporting_docs": [
+        "Photos",
+        "Electricity Bill"
+      ],
+      "avg_resolution_time": null,
       "tracking_available": true,
       "escalation": "Prime Minister's Office / Wafaqi Mohtasib / NEPRA",
       "source": "IESCO, Pakistan Citizen Portal",
@@ -724,9 +1118,17 @@
       "department_id": "sngpl",
       "why_responsible": "SNGPL distributes gas and handles emergencies.",
       "emergency_priority": "High",
-      "required_info": ["Address", "CNIC", "Photos", "Landmark"],
-      "supporting_docs": ["Photos", "Gas Bill"],
-      "avg_resolution_time": "Not officially published.",
+      "required_info": [
+        "Address",
+        "CNIC",
+        "Photos",
+        "Landmark"
+      ],
+      "supporting_docs": [
+        "Photos",
+        "Gas Bill"
+      ],
+      "avg_resolution_time": null,
       "tracking_available": true,
       "escalation": "Prime Minister's Office / Wafaqi Mohtasib / OGRA",
       "source": "SNGPL, Pakistan Citizen Portal",
@@ -740,9 +1142,16 @@
       "department_id": "wasa_rawalpindi",
       "why_responsible": "WASA Rawalpindi is responsible for the sewerage system.",
       "emergency_priority": "High",
-      "required_info": ["Address", "CNIC", "Photos", "Landmark"],
-      "supporting_docs": ["Photos"],
-      "avg_resolution_time": "Not officially published.",
+      "required_info": [
+        "Address",
+        "CNIC",
+        "Photos",
+        "Landmark"
+      ],
+      "supporting_docs": [
+        "Photos"
+      ],
+      "avg_resolution_time": null,
       "tracking_available": true,
       "escalation": "RDA / Punjab Chief Minister's Office",
       "source": "WASA Rawalpindi website",
@@ -754,9 +1163,16 @@
       "department_id": "rwmc",
       "why_responsible": "RWMC manages solid waste in Rawalpindi.",
       "emergency_priority": "High",
-      "required_info": ["Address", "CNIC", "Photos", "Landmark"],
-      "supporting_docs": ["Photos"],
-      "avg_resolution_time": "Not officially published.",
+      "required_info": [
+        "Address",
+        "CNIC",
+        "Photos",
+        "Landmark"
+      ],
+      "supporting_docs": [
+        "Photos"
+      ],
+      "avg_resolution_time": null,
       "tracking_available": true,
       "escalation": "RDA / Punjab Chief Minister's Office",
       "source": "RDA website",
@@ -768,9 +1184,16 @@
       "department_id": "rda",
       "why_responsible": "RDA constructs and maintains roads.",
       "emergency_priority": "High",
-      "required_info": ["Address", "CNIC", "Photos", "Landmark"],
-      "supporting_docs": ["Photos"],
-      "avg_resolution_time": "Not officially published.",
+      "required_info": [
+        "Address",
+        "CNIC",
+        "Photos",
+        "Landmark"
+      ],
+      "supporting_docs": [
+        "Photos"
+      ],
+      "avg_resolution_time": null,
       "tracking_available": true,
       "escalation": "RDA / Punjab Chief Minister's Office",
       "source": "RDA website",
@@ -782,9 +1205,19 @@
       "department_id": "iesco",
       "why_responsible": "IESCO distributes electricity and handles outages.",
       "emergency_priority": "High",
-      "required_info": ["Address", "CNIC", "Consumer ID", "Meter Number", "Photos", "Landmark"],
-      "supporting_docs": ["Photos", "Electricity Bill"],
-      "avg_resolution_time": "Not officially published.",
+      "required_info": [
+        "Address",
+        "CNIC",
+        "Consumer ID",
+        "Meter Number",
+        "Photos",
+        "Landmark"
+      ],
+      "supporting_docs": [
+        "Photos",
+        "Electricity Bill"
+      ],
+      "avg_resolution_time": null,
       "tracking_available": true,
       "escalation": "RDA / Punjab Chief Minister's Office / NEPRA",
       "source": "IESCO, Pakistan Citizen Portal",
@@ -796,9 +1229,17 @@
       "department_id": "sngpl",
       "why_responsible": "SNGPL distributes gas and handles emergencies.",
       "emergency_priority": "High",
-      "required_info": ["Address", "CNIC", "Photos", "Landmark"],
-      "supporting_docs": ["Photos", "Gas Bill"],
-      "avg_resolution_time": "Not officially published.",
+      "required_info": [
+        "Address",
+        "CNIC",
+        "Photos",
+        "Landmark"
+      ],
+      "supporting_docs": [
+        "Photos",
+        "Gas Bill"
+      ],
+      "avg_resolution_time": null,
       "tracking_available": true,
       "escalation": "RDA / Punjab Chief Minister's Office / OGRA",
       "source": "SNGPL, Pakistan Citizen Portal",
@@ -812,9 +1253,16 @@
       "department_id": "wasa_faisalabad",
       "why_responsible": "WASA Faisalabad is responsible for the sewerage system.",
       "emergency_priority": "High",
-      "required_info": ["Address", "CNIC", "Photos", "Landmark"],
-      "supporting_docs": ["Photos"],
-      "avg_resolution_time": "Not officially published.",
+      "required_info": [
+        "Address",
+        "CNIC",
+        "Photos",
+        "Landmark"
+      ],
+      "supporting_docs": [
+        "Photos"
+      ],
+      "avg_resolution_time": null,
       "tracking_available": true,
       "escalation": "Punjab Chief Minister's Office / Punjab Ombudsman",
       "source": "Punjab CRM (estimated)",
@@ -826,9 +1274,16 @@
       "department_id": "fwmc",
       "why_responsible": "FWMC manages solid waste in Faisalabad.",
       "emergency_priority": "High",
-      "required_info": ["Address", "CNIC", "Photos", "Landmark"],
-      "supporting_docs": ["Photos"],
-      "avg_resolution_time": "Not officially published.",
+      "required_info": [
+        "Address",
+        "CNIC",
+        "Photos",
+        "Landmark"
+      ],
+      "supporting_docs": [
+        "Photos"
+      ],
+      "avg_resolution_time": null,
       "tracking_available": true,
       "escalation": "Punjab Chief Minister's Office / Punjab Ombudsman",
       "source": "Punjab CRM (estimated)",
@@ -840,9 +1295,16 @@
       "department_id": "fda",
       "why_responsible": "FDA constructs and maintains roads.",
       "emergency_priority": "High",
-      "required_info": ["Address", "CNIC", "Photos", "Landmark"],
-      "supporting_docs": ["Photos"],
-      "avg_resolution_time": "Not officially published.",
+      "required_info": [
+        "Address",
+        "CNIC",
+        "Photos",
+        "Landmark"
+      ],
+      "supporting_docs": [
+        "Photos"
+      ],
+      "avg_resolution_time": null,
       "tracking_available": true,
       "escalation": "Punjab Chief Minister's Office / Punjab Ombudsman",
       "source": "Punjab CRM (estimated)",
@@ -854,9 +1316,19 @@
       "department_id": "fesco",
       "why_responsible": "FESCO distributes electricity and handles outages.",
       "emergency_priority": "High",
-      "required_info": ["Address", "CNIC", "Consumer ID", "Meter Number", "Photos", "Landmark"],
-      "supporting_docs": ["Photos", "Electricity Bill"],
-      "avg_resolution_time": "Not officially published.",
+      "required_info": [
+        "Address",
+        "CNIC",
+        "Consumer ID",
+        "Meter Number",
+        "Photos",
+        "Landmark"
+      ],
+      "supporting_docs": [
+        "Photos",
+        "Electricity Bill"
+      ],
+      "avg_resolution_time": null,
       "tracking_available": true,
       "escalation": "Punjab Chief Minister's Office / Punjab Ombudsman / NEPRA",
       "source": "Punjab CRM (estimated)",
@@ -868,9 +1340,17 @@
       "department_id": "sngpl",
       "why_responsible": "SNGPL distributes gas and handles emergencies.",
       "emergency_priority": "High",
-      "required_info": ["Address", "CNIC", "Photos", "Landmark"],
-      "supporting_docs": ["Photos", "Gas Bill"],
-      "avg_resolution_time": "Not officially published.",
+      "required_info": [
+        "Address",
+        "CNIC",
+        "Photos",
+        "Landmark"
+      ],
+      "supporting_docs": [
+        "Photos",
+        "Gas Bill"
+      ],
+      "avg_resolution_time": null,
       "tracking_available": true,
       "escalation": "Punjab Chief Minister's Office / Punjab Ombudsman / OGRA",
       "source": "Punjab CRM (estimated)",
@@ -884,9 +1364,16 @@
       "department_id": "wasa_multan",
       "why_responsible": "WASA Multan is responsible for the sewerage system.",
       "emergency_priority": "High",
-      "required_info": ["Address", "CNIC", "Photos", "Landmark"],
-      "supporting_docs": ["Photos"],
-      "avg_resolution_time": "Not officially published.",
+      "required_info": [
+        "Address",
+        "CNIC",
+        "Photos",
+        "Landmark"
+      ],
+      "supporting_docs": [
+        "Photos"
+      ],
+      "avg_resolution_time": null,
       "tracking_available": true,
       "escalation": "Punjab Chief Minister's Office / Punjab Ombudsman",
       "source": "Punjab CRM (estimated)",
@@ -898,9 +1385,16 @@
       "department_id": "fwmc",
       "why_responsible": "Waste management company for Multan (estimated).",
       "emergency_priority": "High",
-      "required_info": ["Address", "CNIC", "Photos", "Landmark"],
-      "supporting_docs": ["Photos"],
-      "avg_resolution_time": "Not officially published.",
+      "required_info": [
+        "Address",
+        "CNIC",
+        "Photos",
+        "Landmark"
+      ],
+      "supporting_docs": [
+        "Photos"
+      ],
+      "avg_resolution_time": null,
       "tracking_available": true,
       "escalation": "Punjab Chief Minister's Office / Punjab Ombudsman",
       "source": "Punjab CRM (estimated)",
@@ -912,9 +1406,16 @@
       "department_id": "fda",
       "why_responsible": "Development authority for Multan (estimated).",
       "emergency_priority": "High",
-      "required_info": ["Address", "CNIC", "Photos", "Landmark"],
-      "supporting_docs": ["Photos"],
-      "avg_resolution_time": "Not officially published.",
+      "required_info": [
+        "Address",
+        "CNIC",
+        "Photos",
+        "Landmark"
+      ],
+      "supporting_docs": [
+        "Photos"
+      ],
+      "avg_resolution_time": null,
       "tracking_available": true,
       "escalation": "Punjab Chief Minister's Office / Punjab Ombudsman",
       "source": "Punjab CRM (estimated)",
@@ -926,9 +1427,19 @@
       "department_id": "mepco",
       "why_responsible": "MEPCO distributes electricity in Multan region.",
       "emergency_priority": "High",
-      "required_info": ["Address", "CNIC", "Consumer ID", "Meter Number", "Photos", "Landmark"],
-      "supporting_docs": ["Photos", "Electricity Bill"],
-      "avg_resolution_time": "Not officially published.",
+      "required_info": [
+        "Address",
+        "CNIC",
+        "Consumer ID",
+        "Meter Number",
+        "Photos",
+        "Landmark"
+      ],
+      "supporting_docs": [
+        "Photos",
+        "Electricity Bill"
+      ],
+      "avg_resolution_time": null,
       "tracking_available": true,
       "escalation": "Punjab Chief Minister's Office / Punjab Ombudsman / NEPRA",
       "source": "Punjab CRM (estimated)",
@@ -942,9 +1453,16 @@
       "department_id": "wasa_gujranwala",
       "why_responsible": "WASA Gujranwala is responsible for the sewerage system.",
       "emergency_priority": "High",
-      "required_info": ["Address", "CNIC", "Photos", "Landmark"],
-      "supporting_docs": ["Photos"],
-      "avg_resolution_time": "Not officially published.",
+      "required_info": [
+        "Address",
+        "CNIC",
+        "Photos",
+        "Landmark"
+      ],
+      "supporting_docs": [
+        "Photos"
+      ],
+      "avg_resolution_time": null,
       "tracking_available": true,
       "escalation": "Punjab Chief Minister's Office / Punjab Ombudsman",
       "source": "Punjab CRM (estimated)",
@@ -956,9 +1474,19 @@
       "department_id": "gepco",
       "why_responsible": "GEPCO distributes electricity in Gujranwala region.",
       "emergency_priority": "High",
-      "required_info": ["Address", "CNIC", "Consumer ID", "Meter Number", "Photos", "Landmark"],
-      "supporting_docs": ["Photos", "Electricity Bill"],
-      "avg_resolution_time": "Not officially published.",
+      "required_info": [
+        "Address",
+        "CNIC",
+        "Consumer ID",
+        "Meter Number",
+        "Photos",
+        "Landmark"
+      ],
+      "supporting_docs": [
+        "Photos",
+        "Electricity Bill"
+      ],
+      "avg_resolution_time": null,
       "tracking_available": true,
       "escalation": "Punjab Chief Minister's Office / Punjab Ombudsman / NEPRA",
       "source": "Punjab CRM (estimated)",
@@ -972,9 +1500,16 @@
       "department_id": "wasa_sialkot",
       "why_responsible": "WASA Sialkot is responsible for the sewerage system.",
       "emergency_priority": "High",
-      "required_info": ["Address", "CNIC", "Photos", "Landmark"],
-      "supporting_docs": ["Photos"],
-      "avg_resolution_time": "Not officially published.",
+      "required_info": [
+        "Address",
+        "CNIC",
+        "Photos",
+        "Landmark"
+      ],
+      "supporting_docs": [
+        "Photos"
+      ],
+      "avg_resolution_time": null,
       "tracking_available": true,
       "escalation": "Punjab Chief Minister's Office / Punjab Ombudsman",
       "source": "Punjab CRM (estimated)",
@@ -988,9 +1523,16 @@
       "department_id": "wasa_bahawalpur",
       "why_responsible": "WASA Bahawalpur is responsible for the sewerage system.",
       "emergency_priority": "High",
-      "required_info": ["Address", "CNIC", "Photos", "Landmark"],
-      "supporting_docs": ["Photos"],
-      "avg_resolution_time": "Not officially published.",
+      "required_info": [
+        "Address",
+        "CNIC",
+        "Photos",
+        "Landmark"
+      ],
+      "supporting_docs": [
+        "Photos"
+      ],
+      "avg_resolution_time": null,
       "tracking_available": true,
       "escalation": "Punjab Chief Minister's Office / Punjab Ombudsman",
       "source": "Punjab CRM (estimated)",
@@ -1004,9 +1546,16 @@
       "department_id": "wasa_peshawar",
       "why_responsible": "WASA Peshawar is responsible for the sewerage system.",
       "emergency_priority": "High",
-      "required_info": ["Address", "CNIC", "Photos", "Landmark"],
-      "supporting_docs": ["Photos"],
-      "avg_resolution_time": "Not officially published.",
+      "required_info": [
+        "Address",
+        "CNIC",
+        "Photos",
+        "Landmark"
+      ],
+      "supporting_docs": [
+        "Photos"
+      ],
+      "avg_resolution_time": null,
       "tracking_available": false,
       "escalation": "KPK Chief Minister's Office / KPK Ombudsman",
       "source": "Estimated",
@@ -1018,9 +1567,16 @@
       "department_id": "pda",
       "why_responsible": "PDA manages solid waste in Peshawar.",
       "emergency_priority": "High",
-      "required_info": ["Address", "CNIC", "Photos", "Landmark"],
-      "supporting_docs": ["Photos"],
-      "avg_resolution_time": "Not officially published.",
+      "required_info": [
+        "Address",
+        "CNIC",
+        "Photos",
+        "Landmark"
+      ],
+      "supporting_docs": [
+        "Photos"
+      ],
+      "avg_resolution_time": null,
       "tracking_available": false,
       "escalation": "KPK Chief Minister's Office / KPK Ombudsman",
       "source": "Estimated",
@@ -1032,9 +1588,16 @@
       "department_id": "pda",
       "why_responsible": "PDA constructs and maintains roads.",
       "emergency_priority": "High",
-      "required_info": ["Address", "CNIC", "Photos", "Landmark"],
-      "supporting_docs": ["Photos"],
-      "avg_resolution_time": "Not officially published.",
+      "required_info": [
+        "Address",
+        "CNIC",
+        "Photos",
+        "Landmark"
+      ],
+      "supporting_docs": [
+        "Photos"
+      ],
+      "avg_resolution_time": null,
       "tracking_available": false,
       "escalation": "KPK Chief Minister's Office / KPK Ombudsman",
       "source": "Estimated",
@@ -1046,9 +1609,19 @@
       "department_id": "pesco",
       "why_responsible": "PESCO distributes electricity in Peshawar region.",
       "emergency_priority": "High",
-      "required_info": ["Address", "CNIC", "Consumer ID", "Meter Number", "Photos", "Landmark"],
-      "supporting_docs": ["Photos", "Electricity Bill"],
-      "avg_resolution_time": "Not officially published.",
+      "required_info": [
+        "Address",
+        "CNIC",
+        "Consumer ID",
+        "Meter Number",
+        "Photos",
+        "Landmark"
+      ],
+      "supporting_docs": [
+        "Photos",
+        "Electricity Bill"
+      ],
+      "avg_resolution_time": null,
       "tracking_available": false,
       "escalation": "KPK Chief Minister's Office / KPK Ombudsman / NEPRA",
       "source": "Estimated",
@@ -1060,9 +1633,17 @@
       "department_id": "sngpl",
       "why_responsible": "SNGPL distributes gas and handles emergencies.",
       "emergency_priority": "High",
-      "required_info": ["Address", "CNIC", "Photos", "Landmark"],
-      "supporting_docs": ["Photos", "Gas Bill"],
-      "avg_resolution_time": "Not officially published.",
+      "required_info": [
+        "Address",
+        "CNIC",
+        "Photos",
+        "Landmark"
+      ],
+      "supporting_docs": [
+        "Photos",
+        "Gas Bill"
+      ],
+      "avg_resolution_time": null,
       "tracking_available": false,
       "escalation": "KPK Chief Minister's Office / KPK Ombudsman / OGRA",
       "source": "Estimated",
@@ -1076,9 +1657,16 @@
       "department_id": "wasa_quetta",
       "why_responsible": "WASA Quetta is responsible for the sewerage system.",
       "emergency_priority": "High",
-      "required_info": ["Address", "CNIC", "Photos", "Landmark"],
-      "supporting_docs": ["Photos"],
-      "avg_resolution_time": "Not officially published.",
+      "required_info": [
+        "Address",
+        "CNIC",
+        "Photos",
+        "Landmark"
+      ],
+      "supporting_docs": [
+        "Photos"
+      ],
+      "avg_resolution_time": null,
       "tracking_available": false,
       "escalation": "Balochistan Chief Minister's Office / Balochistan Ombudsman",
       "source": "Estimated",
@@ -1090,9 +1678,19 @@
       "department_id": "qesco",
       "why_responsible": "QESCO distributes electricity in Quetta region.",
       "emergency_priority": "High",
-      "required_info": ["Address", "CNIC", "Consumer ID", "Meter Number", "Photos", "Landmark"],
-      "supporting_docs": ["Photos", "Electricity Bill"],
-      "avg_resolution_time": "Not officially published.",
+      "required_info": [
+        "Address",
+        "CNIC",
+        "Consumer ID",
+        "Meter Number",
+        "Photos",
+        "Landmark"
+      ],
+      "supporting_docs": [
+        "Photos",
+        "Electricity Bill"
+      ],
+      "avg_resolution_time": null,
       "tracking_available": false,
       "escalation": "Balochistan Chief Minister's Office / Balochistan Ombudsman / NEPRA",
       "source": "Estimated",
@@ -1104,9 +1702,17 @@
       "department_id": "ssgc",
       "why_responsible": "SSGC distributes gas and handles emergencies.",
       "emergency_priority": "High",
-      "required_info": ["Address", "CNIC", "Photos", "Landmark"],
-      "supporting_docs": ["Photos", "Gas Bill"],
-      "avg_resolution_time": "Not officially published.",
+      "required_info": [
+        "Address",
+        "CNIC",
+        "Photos",
+        "Landmark"
+      ],
+      "supporting_docs": [
+        "Photos",
+        "Gas Bill"
+      ],
+      "avg_resolution_time": null,
       "tracking_available": false,
       "escalation": "Balochistan Chief Minister's Office / Balochistan Ombudsman / OGRA",
       "source": "Estimated",
@@ -1120,9 +1726,16 @@
       "department_id": "wasa_hyderabad",
       "why_responsible": "WASA Hyderabad is responsible for the sewerage system.",
       "emergency_priority": "High",
-      "required_info": ["Address", "CNIC", "Photos", "Landmark"],
-      "supporting_docs": ["Photos"],
-      "avg_resolution_time": "Not officially published.",
+      "required_info": [
+        "Address",
+        "CNIC",
+        "Photos",
+        "Landmark"
+      ],
+      "supporting_docs": [
+        "Photos"
+      ],
+      "avg_resolution_time": null,
       "tracking_available": true,
       "escalation": "Sindh Chief Minister's Office / Sindh Ombudsman",
       "source": "Pakistan Citizen Portal (estimated)",
@@ -1134,9 +1747,19 @@
       "department_id": "hesco",
       "why_responsible": "HESCO distributes electricity in Hyderabad region.",
       "emergency_priority": "High",
-      "required_info": ["Address", "CNIC", "Consumer ID", "Meter Number", "Photos", "Landmark"],
-      "supporting_docs": ["Photos", "Electricity Bill"],
-      "avg_resolution_time": "Not officially published.",
+      "required_info": [
+        "Address",
+        "CNIC",
+        "Consumer ID",
+        "Meter Number",
+        "Photos",
+        "Landmark"
+      ],
+      "supporting_docs": [
+        "Photos",
+        "Electricity Bill"
+      ],
+      "avg_resolution_time": null,
       "tracking_available": true,
       "escalation": "Sindh Chief Minister's Office / Sindh Ombudsman / NEPRA",
       "source": "Estimated",
@@ -1148,9 +1771,17 @@
       "department_id": "ssgc",
       "why_responsible": "SSGC distributes gas and handles emergencies.",
       "emergency_priority": "High",
-      "required_info": ["Address", "CNIC", "Photos", "Landmark"],
-      "supporting_docs": ["Photos", "Gas Bill"],
-      "avg_resolution_time": "Not officially published.",
+      "required_info": [
+        "Address",
+        "CNIC",
+        "Photos",
+        "Landmark"
+      ],
+      "supporting_docs": [
+        "Photos",
+        "Gas Bill"
+      ],
+      "avg_resolution_time": null,
       "tracking_available": true,
       "escalation": "Sindh Chief Minister's Office / Sindh Ombudsman / OGRA",
       "source": "Estimated",
@@ -1164,9 +1795,16 @@
       "department_id": "wasa_sukkur",
       "why_responsible": "WASA Sukkur is responsible for the sewerage system.",
       "emergency_priority": "High",
-      "required_info": ["Address", "CNIC", "Photos", "Landmark"],
-      "supporting_docs": ["Photos"],
-      "avg_resolution_time": "Not officially published.",
+      "required_info": [
+        "Address",
+        "CNIC",
+        "Photos",
+        "Landmark"
+      ],
+      "supporting_docs": [
+        "Photos"
+      ],
+      "avg_resolution_time": null,
       "tracking_available": true,
       "escalation": "Sindh Chief Minister's Office / Sindh Ombudsman",
       "source": "Pakistan Citizen Portal (estimated)",
@@ -1178,9 +1816,19 @@
       "department_id": "hesco",
       "why_responsible": "HESCO distributes electricity in Sukkur region.",
       "emergency_priority": "High",
-      "required_info": ["Address", "CNIC", "Consumer ID", "Meter Number", "Photos", "Landmark"],
-      "supporting_docs": ["Photos", "Electricity Bill"],
-      "avg_resolution_time": "Not officially published.",
+      "required_info": [
+        "Address",
+        "CNIC",
+        "Consumer ID",
+        "Meter Number",
+        "Photos",
+        "Landmark"
+      ],
+      "supporting_docs": [
+        "Photos",
+        "Electricity Bill"
+      ],
+      "avg_resolution_time": null,
       "tracking_available": true,
       "escalation": "Sindh Chief Minister's Office / Sindh Ombudsman / NEPRA",
       "source": "Estimated",
@@ -1194,9 +1842,16 @@
       "department_id": "municipal_abbottabad",
       "why_responsible": "Municipal Committee Abbottabad manages sewerage.",
       "emergency_priority": "High",
-      "required_info": ["Address", "CNIC", "Photos", "Landmark"],
-      "supporting_docs": ["Photos"],
-      "avg_resolution_time": "Not officially published.",
+      "required_info": [
+        "Address",
+        "CNIC",
+        "Photos",
+        "Landmark"
+      ],
+      "supporting_docs": [
+        "Photos"
+      ],
+      "avg_resolution_time": null,
       "tracking_available": false,
       "escalation": "KPK Chief Minister's Office / KPK Ombudsman",
       "source": "Estimated",
@@ -1208,9 +1863,19 @@
       "department_id": "pesco",
       "why_responsible": "PESCO distributes electricity in Abbottabad region.",
       "emergency_priority": "High",
-      "required_info": ["Address", "CNIC", "Consumer ID", "Meter Number", "Photos", "Landmark"],
-      "supporting_docs": ["Photos", "Electricity Bill"],
-      "avg_resolution_time": "Not officially published.",
+      "required_info": [
+        "Address",
+        "CNIC",
+        "Consumer ID",
+        "Meter Number",
+        "Photos",
+        "Landmark"
+      ],
+      "supporting_docs": [
+        "Photos",
+        "Electricity Bill"
+      ],
+      "avg_resolution_time": null,
       "tracking_available": false,
       "escalation": "KPK Chief Minister's Office / KPK Ombudsman / NEPRA",
       "source": "Estimated",
@@ -1224,9 +1889,16 @@
       "department_id": "municipal_gilgit",
       "why_responsible": "Municipal Committee Gilgit manages sewerage.",
       "emergency_priority": "High",
-      "required_info": ["Address", "CNIC", "Photos", "Landmark"],
-      "supporting_docs": ["Photos"],
-      "avg_resolution_time": "Not officially published.",
+      "required_info": [
+        "Address",
+        "CNIC",
+        "Photos",
+        "Landmark"
+      ],
+      "supporting_docs": [
+        "Photos"
+      ],
+      "avg_resolution_time": null,
       "tracking_available": false,
       "escalation": "Gilgit-Baltistan Government / Ombudsman GB",
       "source": "Estimated",
@@ -1238,9 +1910,19 @@
       "department_id": "municipal_gilgit",
       "why_responsible": "Gilgit-Baltistan electricity department (estimated).",
       "emergency_priority": "High",
-      "required_info": ["Address", "CNIC", "Consumer ID", "Meter Number", "Photos", "Landmark"],
-      "supporting_docs": ["Photos", "Electricity Bill"],
-      "avg_resolution_time": "Not officially published.",
+      "required_info": [
+        "Address",
+        "CNIC",
+        "Consumer ID",
+        "Meter Number",
+        "Photos",
+        "Landmark"
+      ],
+      "supporting_docs": [
+        "Photos",
+        "Electricity Bill"
+      ],
+      "avg_resolution_time": null,
       "tracking_available": false,
       "escalation": "Gilgit-Baltistan Government / Ombudsman GB / NEPRA",
       "source": "Estimated",

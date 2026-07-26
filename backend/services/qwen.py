@@ -107,8 +107,10 @@ async def classify_text(
     issue_ids: list[str],
     cities: list[str],
 ) -> dict:
+    logger.info(f"Starting classify_text for: {text[:50]}...")
     client = _get_client()
     system_prompt = _build_classification_prompt(issue_ids, cities)
+    logger.info(f"Calling Qwen API with model: {MODEL_NAME}")
 
     try:
         response = await client.chat.completions.create(

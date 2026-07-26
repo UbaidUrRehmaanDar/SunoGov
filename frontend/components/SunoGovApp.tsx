@@ -3,7 +3,6 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "motion/react";
-import gsap from "gsap";
 import jsPDF from "jspdf";
 import {
   Scales,
@@ -541,18 +540,6 @@ function HomePage({
     setTimeout(() => textRef.current?.focus(), 400);
   }, []);
 
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      const tl = gsap.timeline({ defaults: { ease: "power4.out" } });
-      tl.from(".sg-hero-word", { opacity: 0, y: 30, stagger: 0.1, duration: 0.8 })
-        .from(".sg-hero-sub", { opacity: 0, y: 15, duration: 0.6 }, "-=0.4")
-        .from(".sg-input-panel", { opacity: 0, y: 20, duration: 0.6 }, "-=0.35")
-        .from(".sg-recent-header", { opacity: 0, duration: 0.5 }, "-=0.2")
-        .from(".sg-recent-item", { opacity: 0, x: -15, stagger: 0.1, duration: 0.5 }, "-=0.3");
-    }, containerRef);
-    return () => ctx.revert();
-  }, []);
-
   const autoResize = (el: HTMLTextAreaElement) => {
     el.style.height = "auto";
     el.style.height = Math.min(el.scrollHeight, 200) + "px";
@@ -570,8 +557,9 @@ function HomePage({
       });
       onClassify(result);
       navigate("results");
-    } catch (err: any) {
-      setError(err.message || "Something went wrong. Please try again.");
+    } catch (err: unknown) {
+      const message = err instanceof Error ? err.message : "Something went wrong. Please try again.";
+      setError(message);
     } finally {
       setLoading(false);
     }
@@ -621,34 +609,67 @@ function HomePage({
   return (
     <div ref={containerRef} className="flex-1 flex flex-col items-center px-4 sm:px-6 pt-20 sm:pt-24 pb-28 md:pb-16">
       {/* Hero */}
-      <div className="w-full max-w-2xl text-center mb-8 sm:mb-10">
+      <motion.div
+        className="w-full max-w-2xl text-center mb-8 sm:mb-10"
+        initial="hidden"
+        animate="visible"
+        variants={{
+          hidden: {},
+          visible: { transition: { staggerChildren: 0.1 } }
+        }}
+      >
         {isUrdu ? (
-          <h1
+          <motion.h1
             dir="rtl"
             className="sg-hero-word text-[38px] sm:text-[44px] md:text-[52px] font-semibold leading-[1.7] text-foreground font-['Noto_Nastaliq_Urdu',serif]"
+            variants={{
+              hidden: { opacity: 0, y: 30 },
+              visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: [0.25, 0.46, 0.45, 0.94] } }
+            }}
           >
             <span>{t.heroWords[0]} {t.heroWords[1]} </span>
             <span className="text-primary">{t.heroWords[2]} {t.heroWords[3]}</span>
-          </h1>
+          </motion.h1>
         ) : (
-          <h1 className="text-[42px] sm:text-[48px] md:text-[56px] font-semibold tracking-[-0.03em] leading-[1.1] text-foreground flex flex-wrap justify-center gap-x-3">
+          <motion.h1
+            className="text-[42px] sm:text-[48px] md:text-[56px] font-semibold tracking-[-0.03em] leading-[1.1] text-foreground flex flex-wrap justify-center gap-x-3"
+            variants={{
+              hidden: {},
+              visible: { transition: { staggerChildren: 0.1 } }
+            }}
+          >
             {t.heroWords.map((w, i) => (
-              <span
+              <motion.span
                 key={i}
                 className={`sg-hero-word inline-block ${i >= 2 ? "text-primary" : ""}`}
+                variants={{
+                  hidden: { opacity: 0, y: 30 },
+                  visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: [0.25, 0.46, 0.45, 0.94] } }
+                }}
               >
                 {w}
-              </span>
+              </motion.span>
             ))}
-          </h1>
+          </motion.h1>
         )}
-        <p className={`sg-hero-sub mt-4 sm:mt-5 text-[15px] sm:text-[16px] md:text-[17px] text-muted-foreground leading-relaxed max-w-md mx-auto ${isUrdu ? "font-['Noto_Nastaliq_Urdu',serif] leading-[2]" : ""}`}>
+        <motion.p
+          className={`sg-hero-sub mt-4 sm:mt-5 text-[15px] sm:text-[16px] md:text-[17px] text-muted-foreground leading-relaxed max-w-md mx-auto ${isUrdu ? "font-['Noto_Nastaliq_Urdu',serif] leading-[2]" : ""}`}
+          variants={{
+            hidden: { opacity: 0, y: 15 },
+            visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.25, 0.46, 0.45, 0.94] } }
+          }}
+        >
           {t.heroSub}
-        </p>
-      </div>
+        </motion.p>
+      </motion.div>
 
       {/* Input Panel */}
-      <div className="sg-input-panel w-full max-w-2xl">
+      <motion.div
+        className="sg-input-panel w-full max-w-2xl"
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6, ease: [0.25, 0.46, 0.45, 0.94], delay: 0.3 }}
+      >
         <div className="rounded-2xl sm:rounded-3xl bg-card border border-border shadow-sm transition-shadow focus-within:shadow-md">
           {/* Textarea */}
           <div className="px-4 sm:px-6 pt-4 sm:pt-5 pb-3">
@@ -885,13 +906,27 @@ function HomePage({
         <p className="mt-2.5 text-center text-[11px] text-muted-foreground">
           15 cities · 42 issue types · English and Urdu
         </p>
-      </div>
+      </motion.div>
 
       {/* Recent */}
-      <div className="w-full max-w-2xl mt-8 sm:mt-10">
-        <p className="sg-recent-header text-[11px] sm:text-[10px] font-semibold text-muted-foreground uppercase tracking-[0.08em] mb-3 px-1">
+      <motion.div
+        className="w-full max-w-2xl mt-8 sm:mt-10"
+        initial="hidden"
+        animate="visible"
+        variants={{
+          hidden: {},
+          visible: { transition: { staggerChildren: 0.1, delayChildren: 0.5 } }
+        }}
+      >
+        <motion.p
+          className="sg-recent-header text-[11px] sm:text-[10px] font-semibold text-muted-foreground uppercase tracking-[0.08em] mb-3 px-1"
+          variants={{
+            hidden: { opacity: 0 },
+            visible: { opacity: 1, transition: { duration: 0.5 } }
+          }}
+        >
           {t.recent}
-        </p>
+        </motion.p>
         <div className="divide-y divide-border">
           {RECENT_COMPLAINTS.map((r, i) => (
             <motion.button
@@ -901,6 +936,10 @@ function HomePage({
               transition={SPRING_SNAPPY}
               onClick={() => navigate("results")}
               className="sg-recent-item w-full flex items-center gap-0 py-3 sm:py-2.5 hover:bg-muted/40 -mx-2 px-2 rounded-lg transition-colors text-left"
+              variants={{
+                hidden: { opacity: 0, x: -15 },
+                visible: { opacity: 1, x: 0, transition: { duration: 0.5 } }
+              }}
             >
               <span className="shrink-0 w-[60px] sm:w-[52px] text-[11px] sm:text-[10px] font-semibold tracking-[0.04em] text-primary font-['JetBrains_Mono',monospace] truncate">
                 {r.dept.split(" ")[0]}
@@ -915,7 +954,7 @@ function HomePage({
             </motion.button>
           ))}
         </div>
-      </div>
+      </motion.div>
     </div>
   );
 }
@@ -924,7 +963,7 @@ function HomePage({
 
 interface Channel {
   type: string;
-  icon: any;
+  icon: React.ComponentType<any>;
   label: string;
   value: string;
   action: string | null;
@@ -1069,19 +1108,6 @@ function ResultsPage({
   const [prevComplaintId, setPrevComplaintId] = useState("");
   const [supportingInfo, setSupportingInfo] = useState("");
 
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      gsap.from(".sg-result-section", {
-        opacity: 0,
-        y: 25,
-        stagger: 0.15,
-        duration: 0.7,
-        ease: "power4.out",
-      });
-    }, containerRef);
-    return () => ctx.revert();
-  }, []);
-
   if (!result) {
     return (
       <div className="flex-1 flex flex-col items-center justify-center px-4 pb-16 text-center">
@@ -1109,10 +1135,24 @@ function ResultsPage({
 
   return (
     <div ref={containerRef} className="flex-1 flex flex-col items-center px-4 sm:px-6 pt-20 sm:pt-24 pb-28 md:pb-16 gap-4 sm:gap-5">
-      <div className="w-full max-w-2xl space-y-4 sm:space-y-5">
+      <motion.div
+        className="w-full max-w-2xl space-y-4 sm:space-y-5"
+        initial="hidden"
+        animate="visible"
+        variants={{
+          hidden: {},
+          visible: { transition: { staggerChildren: 0.15 } }
+        }}
+      >
 
         {/* ── Reasoning Card ───────────────────────────────────────── */}
-        <div className="sg-result-section">
+        <motion.div
+          className="sg-result-section"
+          variants={{
+            hidden: { opacity: 0, y: 25 },
+            visible: { opacity: 1, y: 0, transition: { duration: 0.7, ease: [0.25, 0.46, 0.45, 0.94] } }
+          }}
+        >
           <div className="rounded-3xl sm:rounded-3xl bg-card border border-border overflow-hidden">
             <div className="px-6 sm:px-6 pt-6 sm:pt-6 pb-5 sm:pb-5">
               <div className="flex items-start justify-between gap-4">
@@ -1139,10 +1179,16 @@ function ResultsPage({
               </p>
             </div>
           </div>
-        </div>
+        </motion.div>
 
         {/* ── Submission Hub ────────────────────────────────────────── */}
-        <div className="sg-result-section">
+        <motion.div
+          className="sg-result-section"
+          variants={{
+            hidden: { opacity: 0, y: 25 },
+            visible: { opacity: 1, y: 0, transition: { duration: 0.7, ease: [0.25, 0.46, 0.45, 0.94] } }
+          }}
+        >
           <p className="text-[12px] sm:text-[10px] font-semibold text-muted-foreground uppercase tracking-[0.08em] mb-3 sm:mb-2 px-1">
             {t.howToSubmit}
           </p>
@@ -1216,10 +1262,16 @@ function ResultsPage({
               </motion.div>
             ))}
           </div>
-        </div>
+        </motion.div>
 
         {/* ── Generate Formal Letter ──────────────────────────────── */}
-        <div className="sg-result-section">
+        <motion.div
+          className="sg-result-section"
+          variants={{
+            hidden: { opacity: 0, y: 25 },
+            visible: { opacity: 1, y: 0, transition: { duration: 0.7, ease: [0.25, 0.46, 0.45, 0.94] } }
+          }}
+        >
           {!formOpen && !letter && (
             <motion.button
               whileHover={{ scale: 1.01 }}
@@ -1473,8 +1525,9 @@ function ResultsPage({
                             });
                             setLetter(res.letter);
                             setFormOpen(false);
-                          } catch (err: any) {
-                            setFormError(err.message || "Failed to generate letter");
+                          } catch (err: unknown) {
+                            const message = err instanceof Error ? err.message : "Failed to generate letter";
+                            setFormError(message);
                           } finally {
                             setFormLoading(false);
                           }
@@ -1564,7 +1617,7 @@ function ResultsPage({
               </motion.div>
             )}
           </AnimatePresence>
-        </div>
+        </motion.div>
 
         {/* ── File another ──────────────────────────────────────────── */}
         <motion.button
@@ -1573,10 +1626,14 @@ function ResultsPage({
           transition={SPRING_SNAPPY}
           onClick={() => navigate("home")}
           className="sg-result-section w-full h-11 sm:h-9 rounded-full border border-border text-[14px] sm:text-[12px] font-medium text-muted-foreground hover:text-foreground hover:bg-card transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+          variants={{
+            hidden: { opacity: 0, y: 25 },
+            visible: { opacity: 1, y: 0, transition: { duration: 0.7, ease: [0.25, 0.46, 0.45, 0.94] } }
+          }}
         >
           {t.fileAnother}
         </motion.button>
-      </div>
+      </motion.div>
     </div>
   );
 }
@@ -1590,35 +1647,54 @@ function AboutPage() {
   const isUrdu = lang === "ur";
   const stepIcons = [Microphone, Buildings, PaperPlaneTilt];
 
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      const tl = gsap.timeline({ defaults: { ease: "power4.out" } });
-      tl.from(".sg-about-title", { opacity: 0, y: 20, duration: 0.6 })
-        .from(".sg-about-body", { opacity: 0, y: 12, duration: 0.55 }, "-=0.3")
-        .from(".sg-step-card", { opacity: 0, y: 18, stagger: 0.1, duration: 0.5 }, "-=0.25")
-        .from(".sg-stat", { opacity: 0, scale: 0.9, stagger: 0.08, duration: 0.45 }, "-=0.2");
-    }, containerRef);
-    return () => ctx.revert();
-  }, []);
-
   return (
     <div ref={containerRef} className="flex-1 flex flex-col items-center px-4 sm:px-6 pt-20 sm:pt-24 pb-28 md:pb-16">
-      <div className={`w-full max-w-2xl space-y-8 sm:space-y-10 ${isUrdu ? "font-['Noto_Nastaliq_Urdu',serif]" : ""}`}>
-        <div>
-          <h1 className="sg-about-title text-[28px] sm:text-[32px] md:text-[36px] font-semibold tracking-[-0.025em] text-foreground">
+      <motion.div
+        className={`w-full max-w-2xl space-y-8 sm:space-y-10 ${isUrdu ? "font-['Noto_Nastaliq_Urdu',serif]" : ""}`}
+        initial="hidden"
+        animate="visible"
+        variants={{
+          hidden: {},
+          visible: { transition: { staggerChildren: 0.1 } }
+        }}
+      >
+        <motion.div
+          variants={{
+            hidden: {},
+            visible: { transition: { staggerChildren: 0.1 } }
+          }}
+        >
+          <motion.h1
+            className="sg-about-title text-[28px] sm:text-[32px] md:text-[36px] font-semibold tracking-[-0.025em] text-foreground"
+            variants={{
+              hidden: { opacity: 0, y: 20 },
+              visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.25, 0.46, 0.45, 0.94] } }
+            }}
+          >
             {t.aboutTitle}
-          </h1>
-          <div className="sg-about-body mt-4 sm:mt-5 space-y-3">
+          </motion.h1>
+          <motion.div
+            className="sg-about-body mt-4 sm:mt-5 space-y-3"
+            variants={{
+              hidden: { opacity: 0, y: 12 },
+              visible: { opacity: 1, y: 0, transition: { duration: 0.55, ease: [0.25, 0.46, 0.45, 0.94] } }
+            }}
+          >
             <p className="text-[15px] sm:text-[16px] text-muted-foreground leading-relaxed">
               {t.aboutP1}
             </p>
             <p className="text-[15px] sm:text-[16px] text-muted-foreground leading-relaxed">
               {t.aboutP2}
             </p>
-          </div>
-        </div>
+          </motion.div>
+        </motion.div>
 
-        <div>
+        <motion.div
+          variants={{
+            hidden: {},
+            visible: { transition: { staggerChildren: 0.1 } }
+          }}
+        >
           <p className="text-[11px] sm:text-[10px] font-semibold text-muted-foreground uppercase tracking-[0.08em] mb-3 sm:mb-2">
             {t.howItWorks}
           </p>
@@ -1631,6 +1707,10 @@ function AboutPage() {
                 whileHover={{ x: 6 }}
                 transition={SPRING_SNAPPY}
                 className="sg-step-card flex items-start gap-5 sm:gap-6 py-6 sm:py-5 group cursor-default"
+                variants={{
+                  hidden: { opacity: 0, y: 18 },
+                  visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: [0.25, 0.46, 0.45, 0.94] } }
+                }}
               >
                 <motion.span
                   className="shrink-0 text-[48px] sm:text-[42px] font-semibold leading-none tracking-[-0.04em] select-none text-foreground/[0.06] group-hover:text-primary/25 transition-colors duration-200"
@@ -1650,15 +1730,28 @@ function AboutPage() {
             );
             })}
           </div>
-        </div>
+        </motion.div>
 
-        <div className="rounded-xl sm:rounded-2xl bg-card border border-border overflow-hidden">
+        <motion.div
+          className="rounded-xl sm:rounded-2xl bg-card border border-border overflow-hidden"
+          variants={{
+            hidden: { opacity: 0, scale: 0.9 },
+            visible: { opacity: 1, scale: 1, transition: { duration: 0.45, ease: [0.25, 0.46, 0.45, 0.94] } }
+          }}
+        >
           <div className="grid grid-cols-3 divide-x divide-border">
             {[["15", "Cities"], ["42", "Issue types"], ["2", "Languages"]].map(([n, l]) => (
-              <div key={l} className="sg-stat text-center py-6 sm:py-5 px-3">
+              <motion.div
+                key={l}
+                className="sg-stat text-center py-6 sm:py-5 px-3"
+                variants={{
+                  hidden: { opacity: 0, scale: 0.9 },
+                  visible: { opacity: 1, scale: 1, transition: { duration: 0.45, ease: [0.25, 0.46, 0.45, 0.94] } }
+                }}
+              >
                 <p className="text-[28px] sm:text-[24px] font-semibold text-foreground tracking-tight">{n}</p>
                 <p className="text-[12px] sm:text-[11px] text-muted-foreground mt-1 sm:mt-0.5">{l}</p>
-              </div>
+              </motion.div>
             ))}
           </div>
           <div className="border-t border-border px-5 sm:px-6 py-4 sm:py-3.5 bg-muted/30">
@@ -1666,8 +1759,8 @@ function AboutPage() {
               {t.coverageNote}
             </p>
           </div>
-        </div>
-      </div>
+        </motion.div>
+      </motion.div>
     </div>
   );
 }
@@ -1677,42 +1770,57 @@ function AboutPage() {
 function NotFoundPageComponent({ navigate }: { navigate: (p: Page) => void }) {
   const containerRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      gsap.from(".sg-404-el", {
-        opacity: 0,
-        y: 12,
-        stagger: 0.1,
-        duration: 0.5,
-        ease: "power3.out",
-      });
-    }, containerRef);
-    return () => ctx.revert();
-  }, []);
-
   return (
-    <div
+    <motion.div
       ref={containerRef}
       className="flex-1 flex flex-col items-center justify-center px-4 pb-16 text-center"
+      initial="hidden"
+      animate="visible"
+      variants={{
+        hidden: {},
+        visible: { transition: { staggerChildren: 0.1 } }
+      }}
     >
-      <span className="sg-404-el text-[80px] font-semibold tracking-[-0.04em] leading-none text-foreground/[0.05] select-none">
+      <motion.span
+        className="sg-404-el text-[80px] font-semibold tracking-[-0.04em] leading-none text-foreground/[0.05] select-none"
+        variants={{
+          hidden: { opacity: 0, y: 12 },
+          visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: [0.25, 0.46, 0.45, 0.94] } }
+        }}
+      >
         404
-      </span>
-      <h1 className="sg-404-el mt-2 text-[20px] font-semibold tracking-[-0.02em] text-foreground">
+      </motion.span>
+      <motion.h1
+        className="sg-404-el mt-2 text-[20px] font-semibold tracking-[-0.02em] text-foreground"
+        variants={{
+          hidden: { opacity: 0, y: 12 },
+          visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: [0.25, 0.46, 0.45, 0.94] } }
+        }}
+      >
         Page not found
-      </h1>
-      <p className="sg-404-el mt-2 text-[14px] text-muted-foreground max-w-xs leading-relaxed">
+      </motion.h1>
+      <motion.p
+        className="sg-404-el mt-2 text-[14px] text-muted-foreground max-w-xs leading-relaxed"
+        variants={{
+          hidden: { opacity: 0, y: 12 },
+          visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: [0.25, 0.46, 0.45, 0.94] } }
+        }}
+      >
         The page you are looking for does not exist.
-      </p>
+      </motion.p>
       <motion.button
         whileTap={{ scale: 0.96 }}
         onClick={() => navigate("home")}
         className="sg-404-el mt-6 flex items-center gap-1.5 h-8 pl-4 pr-3 rounded-full bg-primary text-primary-foreground text-[13px] font-semibold hover:opacity-90 transition-opacity focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+        variants={{
+          hidden: { opacity: 0, y: 12 },
+          visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: [0.25, 0.46, 0.45, 0.94] } }
+        }}
       >
         Go home
         <ArrowRight size={13} weight="bold" />
       </motion.button>
-    </div>
+    </motion.div>
   );
 }
 
@@ -1811,16 +1919,6 @@ function DashboardPage({ navigate }: { navigate: (p: Page) => void }) {
   const { lang } = useLang();
   const t = T[lang];
 
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      const tl = gsap.timeline({ defaults: { ease: "power4.out" } });
-      tl.from(".sg-dash-title", { opacity: 0, y: 15, duration: 0.5 })
-        .from(".sg-dash-stat", { opacity: 0, y: 18, stagger: 0.1, duration: 0.55 }, "-=0.25")
-        .from(".sg-dash-section", { opacity: 0, y: 20, stagger: 0.12, duration: 0.6 }, "-=0.3");
-    }, containerRef);
-    return () => ctx.revert();
-  }, []);
-
   const stats = [
     { icon: FileText, label: "Complaints filed", value: "12", sub: "+3 this week", color: "text-primary" },
     { icon: Buildings, label: "Departments reached", value: "8", sub: "across 5 cities", color: "text-foreground" },
@@ -1830,20 +1928,40 @@ function DashboardPage({ navigate }: { navigate: (p: Page) => void }) {
 
   return (
     <div ref={containerRef} className="flex-1 flex flex-col items-center px-4 sm:px-6 pt-20 sm:pt-24 pb-28 md:pb-16">
-      <div className="w-full max-w-2xl space-y-7 sm:space-y-8">
+      <motion.div
+        className="w-full max-w-2xl space-y-7 sm:space-y-8"
+        initial="hidden"
+        animate="visible"
+        variants={{
+          hidden: {},
+          visible: { transition: { staggerChildren: 0.12 } }
+        }}
+      >
 
         {/* Header */}
-        <div className="sg-dash-title flex items-baseline justify-between">
+        <motion.div
+          className="sg-dash-title flex items-baseline justify-between"
+          variants={{
+            hidden: { opacity: 0, y: 15 },
+            visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: [0.25, 0.46, 0.45, 0.94] } }
+          }}
+        >
           <h1 className="text-[24px] sm:text-[26px] md:text-[28px] font-semibold tracking-[-0.025em] text-foreground">
             {t.dashTitle}
           </h1>
           <span className="text-[12px] sm:text-[11px] text-muted-foreground font-['JetBrains_Mono',monospace]">
             July 2026
           </span>
-        </div>
+        </motion.div>
 
         {/* Stats panel */}
-        <div className="sg-dash-stat rounded-3xl sm:rounded-3xl bg-card border border-border overflow-hidden">
+        <motion.div
+          className="sg-dash-stat rounded-3xl sm:rounded-3xl bg-card border border-border overflow-hidden"
+          variants={{
+            hidden: { opacity: 0, y: 18 },
+            visible: { opacity: 1, y: 0, transition: { duration: 0.55, ease: [0.25, 0.46, 0.45, 0.94] } }
+          }}
+        >
           <div className="grid grid-cols-2">
             {stats.map((s, i) => (
               <div
@@ -1872,20 +1990,32 @@ function DashboardPage({ navigate }: { navigate: (p: Page) => void }) {
               </div>
             ))}
           </div>
-        </div>
+        </motion.div>
 
         {/* Weekly activity chart */}
-        <div className="sg-dash-section">
+        <motion.div
+          className="sg-dash-section"
+          variants={{
+            hidden: { opacity: 0, y: 20 },
+            visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.25, 0.46, 0.45, 0.94] } }
+          }}
+        >
           <p className="text-[12px] sm:text-[10px] font-semibold text-muted-foreground uppercase tracking-[0.08em] mb-4 sm:mb-3">
             {t.weeklyActivity}
           </p>
           <div className="rounded-3xl sm:rounded-3xl bg-card border border-border px-6 sm:px-6 py-6 sm:py-4">
             <WeeklyLollipop />
           </div>
-        </div>
+        </motion.div>
 
         {/* Department breakdown */}
-        <div className="sg-dash-section">
+        <motion.div
+          className="sg-dash-section"
+          variants={{
+            hidden: { opacity: 0, y: 20 },
+            visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.25, 0.46, 0.45, 0.94] } }
+          }}
+        >
           <p className="text-[12px] sm:text-[10px] font-semibold text-muted-foreground uppercase tracking-[0.08em] mb-3 sm:mb-2">
             {t.byDept}
           </p>
@@ -1918,10 +2048,16 @@ function DashboardPage({ navigate }: { navigate: (p: Page) => void }) {
               </motion.div>
             ))}
           </div>
-        </div>
+        </motion.div>
 
         {/* Activity feed */}
-        <div className="sg-dash-section">
+        <motion.div
+          className="sg-dash-section"
+          variants={{
+            hidden: { opacity: 0, y: 20 },
+            visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.25, 0.46, 0.45, 0.94] } }
+          }}
+        >
           <p className="text-[12px] sm:text-[10px] font-semibold text-muted-foreground uppercase tracking-[0.08em] mb-3 sm:mb-2">
             {t.recentActivity}
           </p>
@@ -1955,10 +2091,16 @@ function DashboardPage({ navigate }: { navigate: (p: Page) => void }) {
               </motion.button>
             ))}
           </div>
-        </div>
+        </motion.div>
 
         {/* Quick action */}
-        <div className="sg-dash-section">
+        <motion.div
+          className="sg-dash-section"
+          variants={{
+            hidden: { opacity: 0, y: 20 },
+            visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.25, 0.46, 0.45, 0.94] } }
+          }}
+        >
           <motion.button
             initial="rest"
             whileHover="hover"
@@ -1977,9 +2119,9 @@ function DashboardPage({ navigate }: { navigate: (p: Page) => void }) {
             </motion.span>
             {t.fileNew}
           </motion.button>
-        </div>
+        </motion.div>
 
-      </div>
+      </motion.div>
     </div>
   );
 }
