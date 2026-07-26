@@ -1,15 +1,15 @@
 import OpenAI from 'openai';
 
-const MODEL_NAME = process.env.ZEN_LETTER_MODEL || 'deepseek-v4-flash-free';
-const BASE_URL = process.env.ZEN_BASE_URL || 'https://opencode.ai/zen/v1';
+const MODEL_NAME = process.env.AI_LETTER_MODEL || process.env.ZEN_LETTER_MODEL || 'deepseek-v4-flash-free';
+const BASE_URL = process.env.OPENCODE_BASE_URL || process.env.ZEN_BASE_URL || 'https://opencode.ai/zen/v1';
 
 let client: OpenAI | null = null;
 
 function getClient(): OpenAI {
   if (!client) {
-    const apiKey = process.env.ZEN_API_KEY;
+    const apiKey = process.env.OPENCODE_API_KEY || process.env.ZEN_API_KEY;
     if (!apiKey) {
-      throw new Error('ZEN_API_KEY not set in environment');
+      throw new Error('OPENCODE_API_KEY not set in environment');
     }
     client = new OpenAI({
       apiKey,
