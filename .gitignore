@@ -43,3 +43,5 @@ models/
 # Frontend
 node_modules/
 .next/
+.vercel
+.env*
