@@ -3,7 +3,7 @@ echo Starting SunoGov...
 echo.
 
 echo Starting frontend on :3000 (includes API routes)
-start "SunoGov" cmd /k "cd /d %~dp0frontend && npm run dev"
+start "SunoGov" cmd /k "cd /d %~dp0app && npm run dev"
 
 echo.
 echo Server starting in a new window.
