@@ -1,7 +1,7 @@
 import OpenAI from 'openai';
 import type { ChatCompletionContentPart } from 'openai/resources/chat/completions';
 
-const GROQ_MODEL = process.env.GROQ_MODEL || 'llama-3.2-90b-vision-preview';
+const GROQ_MODEL = 'qwen/qwen3.6-27b';
 const GROQ_BASE_URL = 'https://api.groq.com/openai/v1';
 
 let client: OpenAI | null = null;
@@ -56,7 +56,7 @@ RULES:
   const userContent: ChatCompletionContentPart[] = [
     { type: 'image_url', image_url: { url: dataUrl } },
   ];
-  
+
   if (userText) {
     userContent.unshift({ type: 'text', text: `User's additional context: ${userText}` });
   }
@@ -75,7 +75,7 @@ RULES:
 
     const content = response.choices[0]?.message?.content || '';
     const cleaned = stripMarkdownFences(content);
-    
+
     try {
       const result = JSON.parse(cleaned);
       return {
@@ -83,7 +83,6 @@ RULES:
         is_civic_issue: result.is_civic_issue !== false,
       };
     } catch {
-      // Fallback: try to extract JSON
       const match = cleaned.match(/\{[^{}]*\}/);
       if (match) {
         try {
@@ -99,10 +98,12 @@ RULES:
       return { description: cleaned, is_civic_issue: true };
     }
   } catch (error: unknown) {
-    const err = error as { code?: string };
+    console.error('Groq image analysis error:', error);
+    const err = error as { code?: string; message?: string };
     if (err.code === 'timeout') {
       throw new Error('Image analysis timed out');
     }
-    throw error instanceof Error ? error : new Error('Unknown error during image analysis');
+    const message = err.message || 'Unknown error during image analysis';
+    throw new Error(`Groq API error: ${message}`);
   }
 }
