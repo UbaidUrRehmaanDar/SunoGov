@@ -6,7 +6,8 @@ import {
   getAllIssueIds,
   getAllCities,
 } from '@/lib/kb';
-import { classifyText, classifyImage } from '@/lib/qwen';
+import { classifyText } from '@/lib/qwen';
+import { analyzeImage } from '@/lib/groq';
 import { generateComplaint } from '@/lib/complaint';
 import { classifyRequestSchema } from '@/lib/validation';
 import { rateLimit } from '@/lib/rate-limit';
@@ -53,11 +54,31 @@ export async function POST(request: NextRequest) {
     const cities = getAllCities();
 
     let extraction;
+    let textForClassification = text || '';
+
     try {
       if (image_base64) {
-        extraction = await classifyImage(image_base64, text || '', issueIds, cities);
+        // Step 1: Groq analyzes the image → returns text description
+        const imageAnalysis = await analyzeImage(image_base64, text || '');
+        
+        if (!imageAnalysis.is_civic_issue) {
+          return NextResponse.json(
+            { error: 'This image does not appear to show a civic issue. Please upload a photo of a civic problem (e.g., pothole, broken road, garbage, water issue, etc.).' },
+            { status: 422 }
+          );
+        }
+        
+        // Step 2: Combine image description with user text for Zen classification
+        textForClassification = imageAnalysis.description;
+        if (text) {
+          textForClassification = `${text}\n\n[Image analysis: ${imageAnalysis.description}]`;
+        }
+        
+        // Step 3: Zen classifies the text (free tier)
+        extraction = await classifyText(textForClassification, issueIds, cities);
       } else {
-        extraction = await classifyText(text || '', issueIds, cities);
+        // Text-only: Zen classifies directly (free tier)
+        extraction = await classifyText(textForClassification, issueIds, cities);
       }
     } catch (error: unknown) {
       if (error instanceof Error && error.message?.includes('timed out')) {
@@ -158,7 +179,7 @@ export async function POST(request: NextRequest) {
       issue.display_name,
       city,
       deptData.department_name,
-      text || ''
+      textForClassification
     );
 
     return NextResponse.json({
