@@ -1,7 +1,7 @@
 import OpenAI from 'openai';
 import type { ChatCompletionContentPart } from 'openai/resources/chat/completions';
 
-const GROQ_MODEL = process.env.GROQ_MODEL || 'meta-llama/llama-4-scout-17b-16e-instruct';
+const GROQ_MODEL = process.env.GROQ_MODEL || 'llama-3.2-90b-vision-preview';
 const GROQ_BASE_URL = 'https://api.groq.com/openai/v1';
 
 let client: OpenAI | null = null;
