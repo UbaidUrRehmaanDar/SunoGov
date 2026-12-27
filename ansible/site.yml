@@ -1,0 +1,83 @@
+# SunoGov configuration management (DevOps W12: idempotent playbook)
+- name: Configure SunoGov host
+  hosts: webservers
+  become: true
+  vars:
+    app_dir: /opt/sunogov
+    app_user: sunogov
+
+  tasks:
+    - name: Install base packages
+      apt:
+        name:
+          - ca-certificates
+          - curl
+          - gnupg
+          - git
+          - python3-pip
+        state: present
+        update_cache: true
+
+    - name: Install Docker Engine
+      apt:
+        name:
+          - docker.io
+          - docker-compose-plugin
+        state: present
+
+    - name: Enable and start Docker
+      systemd:
+        name: docker
+        enabled: true
+        state: started
+
+    - name: Create app user
+      user:
+        name: "{{ app_user }}"
+        system: true
+        shell: /usr/sbin/nologin
+
+    - name: Add app user to docker group
+      user:
+        name: "{{ app_user }}"
+        groups: docker
+        append: true
+
+    - name: Create app directory
+      file:
+        path: "{{ app_dir }}"
+        state: directory
+        owner: "{{ app_user }}"
+        group: "{{ app_user }}"
+        mode: "0755"
+
+    - name: Template the environment file (secrets come from Vault/Ansible vars)
+      template:
+        src: templates/env.j2
+        dest: "{{ app_dir }}/.env"
+        owner: "{{ app_user }}"
+        group: "{{ app_user }}"
+        mode: "0600"
+      notify: Restart app
+
+    - name: Copy compose file
+      copy:
+        src: ../docker-compose.yml
+        dest: "{{ app_dir }}/docker-compose.yml"
+        owner: "{{ app_user }}"
+        group: "{{ app_user }}"
+        mode: "0644"
+      notify: Restart app
+
+    - name: Start SunoGov stack
+      community.docker.docker_compose_v2:
+        project_src: "{{ app_dir }}"
+        state: present
+      when: run_app | default(false)
+
+  handlers:
+    - name: Restart app
+      community.docker.docker_compose_v2:
+        project_src: "{{ app_dir }}"
+        state: restarted
+      when: run_app | default(false)

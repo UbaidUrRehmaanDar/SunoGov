@@ -1,0 +1,49 @@
+replicaCount: 2
+
+image:
+  repository: ghcr.io/your-org/sunogov
+  tag: "latest"
+  pullPolicy: IfNotPresent
+
+service:
+  type: ClusterIP
+  port: 80
+
+ingress:
+  enabled: true
+  className: nginx
+  host: sunogov.local
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 256Mi
+  limits:
+    cpu: 500m
+    memory: 512Mi
+
+autoscaling:
+  enabled: true
+  minReplicas: 2
+  maxReplicas: 6
+  targetCPUUtilizationPercentage: 70
+
+# Non-secret configuration (safe to commit)
+config:
+  NODE_ENV: production
+  OPENROUTER_BASE_URL: https://openrouter.ai/api/v1
+  OPENROUTER_MODEL: openrouter/free
+  GROQ_BASE_URL: https://api.groq.com/openai/v1
+  GROQ_VISION_MODEL: qwen/qwen3.8-27b
+  GOOGLE_MODEL: gemini-2.0-flash
+  IMAGE_ANALYZER_PRIMARY: groq
+
+# Secrets: leave empty and create the Kubernetes secret out-of-band, or pass with
+# --set secrets.groqApiKey=... (never commit real keys). Use Vault in production.
+secrets:
+  existingSecret: sunogov-secrets
+  groqApiKey1: ""
+  groqApiKey2: ""
+  groqApiKey3: ""
+  openrouterApiKey: ""
+  googleApiKey: ""

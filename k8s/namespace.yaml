@@ -1,0 +1,7 @@
+# Kubernetes manifests (DevOps W9, W10). Apply: kubectl apply -f k8s/
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: sunogov
+  labels:
+    app.kubernetes.io/part-of: sunogov

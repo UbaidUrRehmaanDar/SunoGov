@@ -1,0 +1,6 @@
+apiVersion: v2
+name: sunogov
+description: SunoGov civic complaint navigator — Helm chart (DevOps W10)
+type: application
+version: 0.1.0
+appVersion: "1.0.0"

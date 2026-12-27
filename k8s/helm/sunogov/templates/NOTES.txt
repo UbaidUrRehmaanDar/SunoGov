@@ -1,0 +1,14 @@
+SunoGov is deployed as {{ include "sunogov.fullname" . }}.
+
+1. Create the secret if it does not exist:
+   kubectl create secret generic {{ .Values.secrets.existingSecret }} \
+     --from-literal=GROQ_API_KEY_1=<key> \
+     --from-literal=GROQ_API_KEY_2=<key> \
+     --from-literal=GROQ_API_KEY_3=<key> \
+     --from-literal=OPENROUTER_API_KEY=<key>
+
+2. Open the app:
+   kubectl port-forward svc/{{ include "sunogov.fullname" . }} 8080:{{ .Values.service.port }}
+   http://localhost:8080
+
+3. Health: /api/health   Metrics: /api/metrics

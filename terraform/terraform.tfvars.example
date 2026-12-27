@@ -1,0 +1,4 @@
+aws_region  = "ap-south-1"
+project     = "sunogov"
+environment = "dev"
+image_tag   = "latest"
