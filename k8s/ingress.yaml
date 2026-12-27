@@ -3,8 +3,6 @@ kind: Ingress
 metadata:
   name: sunogov
   namespace: sunogov
-  annotations:
-    nginx.ingress.kubernetes.io/rewrite-target: /
 spec:
   ingressClassName: nginx
   rules:
@@ -18,3 +16,13 @@ spec:
                 name: sunogov
                 port:
                   number: 80
+    - host: grafana.local
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: grafana
+                port:
+                  number: 3000

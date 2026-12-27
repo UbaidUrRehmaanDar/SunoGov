@@ -1,0 +1,13 @@
+# ResourceQuota: caps what the whole namespace may request/limit.
+apiVersion: v1
+kind: ResourceQuota
+metadata:
+  name: sunogov-quota
+  namespace: sunogov
+spec:
+  hard:
+    requests.cpu: "2"
+    requests.memory: 2Gi
+    limits.cpu: "4"
+    limits.memory: 4Gi
+    pods: "20"

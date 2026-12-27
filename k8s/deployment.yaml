@@ -32,7 +32,10 @@ spec:
         fsGroup: 1001
       containers:
         - name: sunogov
-          image: ghcr.io/your-org/sunogov:latest
+          # Built locally with `docker compose build` (image: sunogov/app:1.0.0) and loaded into
+          # minikube with `minikube image load`. CI publishes the same image to
+          # ghcr.io/ubaidurrehmaandar/sunogov:<git-sha> for the cluster to pull.
+          image: sunogov/app:1.0.0
           imagePullPolicy: IfNotPresent
           ports:
             - name: http

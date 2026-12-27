@@ -1,0 +1,95 @@
+# Prometheus configuration for the cluster.
+#  - `sunogov` / `sunogov-canary` scrape the two app tiers by Service DNS name.
+#  - `kubernetes-pods` uses the Kubernetes service-discovery API (needs the RBAC in rbac.yaml)
+#    and keeps only Pods annotated prometheus.io/scrape="true" (see deployment.yaml).
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: prometheus-config
+  namespace: sunogov
+data:
+  prometheus.yml: |
+    global:
+      scrape_interval: 15s
+      evaluation_interval: 15s
+
+    rule_files:
+      - /etc/prometheus/alerts.yml
+
+    scrape_configs:
+      - job_name: sunogov
+        metrics_path: /api/metrics
+        static_configs:
+          - targets: ["sunogov.sunogov.svc.cluster.local:3000"]
+            labels:
+              service: sunogov
+              track: stable
+
+      - job_name: sunogov-canary
+        metrics_path: /api/metrics
+        static_configs:
+          - targets: ["sunogov-canary.sunogov.svc.cluster.local:3000"]
+            labels:
+              service: sunogov
+              track: canary
+
+      - job_name: kubernetes-pods
+        kubernetes_sd_configs:
+          - role: pod
+            namespaces:
+              names: ["sunogov"]
+        relabel_configs:
+          - source_labels: [__meta_kubernetes_pod_annotation_prometheus_io_scrape]
+            action: keep
+            regex: "true"
+          - source_labels: [__meta_kubernetes_pod_annotation_prometheus_io_path]
+            action: replace
+            target_label: __metrics_path__
+            regex: (.+)
+          - source_labels: [__address__, __meta_kubernetes_pod_annotation_prometheus_io_port]
+            action: replace
+            regex: ([^:]+)(?::\d+)?;(\d+)
+            replacement: $1:$2
+            target_label: __address__
+          - source_labels: [__meta_kubernetes_pod_label_app]
+            target_label: pod_app
+
+      - job_name: prometheus
+        static_configs:
+          - targets: ["localhost:9090"]
+
+  alerts.yml: |
+    groups:
+      - name: sunogov-slo
+        rules:
+          - alert: SunoGovHighErrorRate
+            expr: |
+              sum(rate(sunogov_http_requests_total{status=~"5.."}[5m]))
+                /
+              sum(rate(sunogov_http_requests_total[5m])) > 0.05
+            for: 5m
+            labels:
+              severity: warning
+              slo: availability
+            annotations:
+              summary: "SunoGov 5xx error rate above 5% (burning error budget)"
+
+          - alert: SunoGovHighLatencyP95
+            expr: |
+              histogram_quantile(0.95,
+                sum by (le, route) (rate(sunogov_http_request_duration_ms_bucket[5m]))
+              ) > 3000
+            for: 5m
+            labels:
+              severity: warning
+              slo: latency
+            annotations:
+              summary: "SunoGov p95 latency above 3s"
+
+          - alert: SunoGovTargetDown
+            expr: up{job=~"sunogov.*"} == 0
+            for: 1m
+            labels:
+              severity: critical
+            annotations:
+              summary: "SunoGov {{ $labels.job }} target is down"

@@ -1,0 +1,101 @@
+# Grafana provisioning: datasource + dashboard, both mounted from ConfigMaps.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: grafana-datasources
+  namespace: sunogov
+data:
+  datasource.yml: |
+    apiVersion: 1
+
+    datasources:
+      - name: Prometheus
+        uid: sunogov-prometheus
+        type: prometheus
+        access: proxy
+        url: http://prometheus:9090
+        isDefault: true
+        editable: false
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: grafana-dashboards
+  namespace: sunogov
+data:
+  dashboards.yml: |
+    apiVersion: 1
+
+    providers:
+      - name: SunoGov
+        orgId: 1
+        folder: SunoGov
+        type: file
+        disableDeletion: false
+        updateIntervalSeconds: 30
+        options:
+          path: /etc/grafana/provisioning/dashboards
+  sunogov.json: |
+    {
+      "uid": "sunogov-overview",
+      "title": "SunoGov — API overview (Kubernetes)",
+      "tags": ["sunogov", "slo", "kubernetes"],
+      "timezone": "browser",
+      "editable": true,
+      "schemaVersion": 39,
+      "version": 1,
+      "refresh": "5s",
+      "time": { "from": "now-30m", "to": "now" },
+      "panels": [
+        {
+          "id": 1,
+          "type": "stat",
+          "title": "Total HTTP requests (all pods)",
+          "datasource": { "type": "prometheus", "uid": "sunogov-prometheus" },
+          "gridPos": { "h": 7, "w": 8, "x": 0, "y": 0 },
+          "fieldConfig": { "defaults": { "unit": "short" }, "overrides": [] },
+          "options": { "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false }, "colorMode": "value", "graphMode": "area" },
+          "targets": [{ "refId": "A", "expr": "sum(sunogov_http_requests_total) or vector(0)", "legendFormat": "requests" }]
+        },
+        {
+          "id": 2,
+          "type": "stat",
+          "title": "Scrape targets up",
+          "datasource": { "type": "prometheus", "uid": "sunogov-prometheus" },
+          "gridPos": { "h": 7, "w": 8, "x": 8, "y": 0 },
+          "fieldConfig": { "defaults": { "unit": "short" }, "overrides": [] },
+          "options": { "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false }, "colorMode": "value", "graphMode": "none" },
+          "targets": [{ "refId": "A", "expr": "sum(up{job=~\"sunogov.*\"})", "legendFormat": "targets up" }]
+        },
+        {
+          "id": 3,
+          "type": "stat",
+          "title": "Requests (canary track)",
+          "datasource": { "type": "prometheus", "uid": "sunogov-prometheus" },
+          "gridPos": { "h": 7, "w": 8, "x": 16, "y": 0 },
+          "fieldConfig": { "defaults": { "unit": "short" }, "overrides": [] },
+          "options": { "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false }, "colorMode": "value", "graphMode": "none" },
+          "targets": [{ "refId": "A", "expr": "sum(sunogov_http_requests_total{track=\"canary\"}) or vector(0)", "legendFormat": "canary requests" }]
+        },
+        {
+          "id": 4,
+          "type": "timeseries",
+          "title": "Requests per minute by pod",
+          "datasource": { "type": "prometheus", "uid": "sunogov-prometheus" },
+          "gridPos": { "h": 8, "w": 12, "x": 0, "y": 7 },
+          "fieldConfig": { "defaults": { "unit": "short", "custom": { "drawStyle": "bars", "fillOpacity": 60 } }, "overrides": [] },
+          "options": { "legend": { "displayMode": "list", "placement": "bottom", "showLegend": true } },
+          "targets": [{ "refId": "A", "expr": "sum by (pod) (rate(sunogov_http_requests_total[1m])) * 60", "legendFormat": "{{pod}}" }]
+        },
+        {
+          "id": 5,
+          "type": "timeseries",
+          "title": "p95 latency by route (ms)",
+          "datasource": { "type": "prometheus", "uid": "sunogov-prometheus" },
+          "gridPos": { "h": 8, "w": 12, "x": 12, "y": 7 },
+          "fieldConfig": { "defaults": { "unit": "ms" }, "overrides": [] },
+          "options": { "legend": { "displayMode": "list", "placement": "bottom", "showLegend": true } },
+          "targets": [{ "refId": "A", "expr": "histogram_quantile(0.95, sum by (le, route) (rate(sunogov_http_request_duration_ms_bucket[5m])))", "legendFormat": "p95 {{route}}" }]
+        }
+      ]
+    }

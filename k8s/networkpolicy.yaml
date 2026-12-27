@@ -1,0 +1,27 @@
+# NetworkPolicy: only the ingress controller, Prometheus (scraping) and the kubelet probes
+# may reach the SunoGov app pods on port 3000.
+# NOTE: minikube's default CNI (bridge) does not enforce NetworkPolicy objects; the policy is
+# applied and stored by the API server and becomes effective on a policy-aware CNI
+# (Calico / Cilium). Verified with `kubectl get networkpolicy -n sunogov -o yaml`.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: sunogov-allow-web
+  namespace: sunogov
+spec:
+  podSelector:
+    matchLabels:
+      app: sunogov
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: ingress-nginx
+        - podSelector:
+            matchLabels:
+              app: prometheus
+      ports:
+        - protocol: TCP
+          port: 3000

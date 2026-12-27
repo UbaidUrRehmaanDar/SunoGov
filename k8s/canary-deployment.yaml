@@ -1,0 +1,71 @@
+# Canary release of the SunoGov app (Assignment 3: 4+ Deployments).
+# Same image as the stable Deployment, but it reports version 1.1.0-canary from /api/health,
+# so traffic split between the two Services is visible in the response.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: sunogov-canary
+  namespace: sunogov
+  labels:
+    app: sunogov-canary
+    track: canary
+spec:
+  replicas: 1
+  revisionHistoryLimit: 5
+  selector:
+    matchLabels:
+      app: sunogov-canary
+  template:
+    metadata:
+      labels:
+        app: sunogov-canary
+        track: canary
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/path: /api/metrics
+        prometheus.io/port: "3000"
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1001
+        runAsGroup: 1001
+        fsGroup: 1001
+      containers:
+        - name: sunogov
+          image: sunogov/app:1.0.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 3000
+          envFrom:
+            - configMapRef:
+                name: sunogov-config
+            - secretRef:
+                name: sunogov-secrets
+          env:
+            # /api/health reports process.env.npm_package_version as `version`
+            - name: npm_package_version
+              value: "1.1.0-canary"
+          resources:
+            requests:
+              cpu: "50m"
+              memory: "128Mi"
+            limits:
+              cpu: "250m"
+              memory: "256Mi"
+          readinessProbe:
+            httpGet:
+              path: /api/health
+              port: http
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /api/health
+              port: http
+            initialDelaySeconds: 15
+            periodSeconds: 20
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]

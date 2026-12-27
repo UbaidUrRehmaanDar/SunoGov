@@ -1,0 +1,17 @@
+# NodePort: Grafana is reachable from the browser at http://$(minikube ip):30300
+apiVersion: v1
+kind: Service
+metadata:
+  name: grafana
+  namespace: sunogov
+  labels:
+    app: grafana
+spec:
+  type: NodePort
+  selector:
+    app: grafana
+  ports:
+    - name: http
+      port: 3000
+      targetPort: http
+      nodePort: 30300

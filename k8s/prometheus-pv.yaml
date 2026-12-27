@@ -1,0 +1,31 @@
+# Persistence for Prometheus (Assignment 3: PV + PVC concept).
+# hostPath keeps the data on the minikube node, so it survives Pod, ReplicaSet and
+# Deployment deletion and a `minikube stop` / `minikube start` cycle.
+# Create the directory first:  minikube ssh -- sudo mkdir -p /tmp/sunogov-prometheus-data
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: prometheus-pv
+spec:
+  capacity:
+    storage: 1Gi
+  accessModes:
+    - ReadWriteOnce
+  persistentVolumeReclaimPolicy: Retain
+  storageClassName: manual
+  hostPath:
+    path: /tmp/sunogov-prometheus-data
+    type: DirectoryOrCreate
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: prometheus-data
+  namespace: sunogov
+spec:
+  storageClassName: manual
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 1Gi
