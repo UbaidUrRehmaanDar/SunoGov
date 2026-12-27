@@ -2,12 +2,16 @@
 # Extends the default rule set and documents the one intentional exemption:
 # the example env files hold EMPTY placeholders (GROQ_API_KEY_1= ...), never keys.
 # Real values live in app/.env.local, which is git-ignored.
+#
+# NOTE: gitleaks 8.24.3 applies the `[allowlist]` table below. The newer
+# `[[allowlists]]` array syntax is accepted by the parser but not applied by this
+# version, so it is deliberately not used here (verified with the gitleaks image).
 title = "SunoGov gitleaks config"
 
 [extend]
 useDefault = true
 
-[[allowlists]]
+[allowlist]
 description = "Placeholder env example files — empty values, not secrets"
 paths = [
   '''(^|/)\.env\.local\.example$''',
