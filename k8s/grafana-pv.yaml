@@ -1,11 +1,14 @@
 # Persistence for Grafana (dashboard/plugin database lives in /var/lib/grafana).
+# Size is 2Gi on purpose: both PVs share storageClassName "manual", so giving Prometheus
+# 1Gi and Grafana 2Gi makes the one-to-one binding deterministic. With identical
+# capacities the binder matched them alphabetically and crossed the two claims.
 apiVersion: v1
 kind: PersistentVolume
 metadata:
   name: grafana-pv
 spec:
   capacity:
-    storage: 1Gi
+    storage: 2Gi
   accessModes:
     - ReadWriteOnce
   persistentVolumeReclaimPolicy: Retain
@@ -25,4 +28,4 @@ spec:
     - ReadWriteOnce
   resources:
     requests:
-      storage: 1Gi
+      storage: 2Gi
