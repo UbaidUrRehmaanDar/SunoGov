@@ -1,5 +1,6 @@
 # Prometheus configuration for the cluster.
-#  - `sunogov` / `sunogov-canary` scrape the two app tiers by Service DNS name.
+#  - `sunogov` / `sunogov-canary` scrape the two app tiers through their Services.
+#    The Service port is 80 (it maps to containerPort 3000), so the target is :80.
 #  - `kubernetes-pods` uses the Kubernetes service-discovery API (needs the RBAC in rbac.yaml)
 #    and keeps only Pods annotated prometheus.io/scrape="true" (see deployment.yaml).
 apiVersion: v1
@@ -20,7 +21,7 @@ data:
       - job_name: sunogov
         metrics_path: /api/metrics
         static_configs:
-          - targets: ["sunogov.sunogov.svc.cluster.local:3000"]
+          - targets: ["sunogov.sunogov.svc.cluster.local:80"]
             labels:
               service: sunogov
               track: stable
@@ -28,7 +29,7 @@ data:
       - job_name: sunogov-canary
         metrics_path: /api/metrics
         static_configs:
-          - targets: ["sunogov-canary.sunogov.svc.cluster.local:3000"]
+          - targets: ["sunogov-canary.sunogov.svc.cluster.local:80"]
             labels:
               service: sunogov
               track: canary
