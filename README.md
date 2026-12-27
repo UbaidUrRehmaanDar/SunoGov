@@ -102,7 +102,7 @@ cd sunogov
 ### 2. Setup
 
 ```bash
-cd frontend
+cd app
 npm install
 
 cp .env.local.example .env.local
@@ -110,9 +110,18 @@ cp .env.local.example .env.local
 # Get OpenRouter key from: https://openrouter.ai/keys
 # Get Groq key from: https://console.groq.com/keys
 
+npm run check:env   # pre-flight: are the required keys present? (prints names only)
 npm run dev
 # Running at http://localhost:3000
 # API at http://localhost:3000/api
+```
+
+The same checks run in CI on every push and pull request:
+
+```bash
+cd app
+npx tsc --noEmit    # type check
+npm run build       # production build
 ```
 
 Or use the start script from the root:
