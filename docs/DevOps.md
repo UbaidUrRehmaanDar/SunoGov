@@ -44,7 +44,8 @@ Monitoring (monitoring/)
 | W6 | Docker, Dockerfile, Compose | `Dockerfile` (multi-stage, non-root), `docker-compose.yml` |
 | W7 | Container registry & image security | GHCR push + Trivy image scan; ECR in Terraform |
 | W9 | Kubernetes basics | `k8s/namespace.yaml`, `deployment.yaml`, `service.yaml`, `ingress.yaml` |
-| W10 | Scaling, rolling updates, ConfigMaps/Secrets, Helm | `k8s/hpa.yaml`, `k8s/configmap.yaml`, `k8s/helm/sunogov/`, `k8s/secret.example.yaml` |
+| W10 | Scaling, rolling updates, ConfigMaps/Secrets, Helm | `k8s/hpa.yaml`, `k8s/configmap.yaml`, `k8s/helm/sunogov/`, `k8s/examples/secret.example.yaml` |
+| W10 | Multi-workload cluster tour (Assignment 3) | `k8s/deployment.yaml` (app), `k8s/canary-deployment.yaml`, `k8s/prometheus-*.yaml`, `k8s/grafana-*.yaml`, `k8s/rbac.yaml`, `k8s/networkpolicy.yaml`, `k8s/resourcequota.yaml` |
 | W11 | Infrastructure as Code (Terraform) | `terraform/` (ECR with scan-on-push + lifecycle, S3 artifacts bucket) |
 | W12 | Configuration management (Ansible) | `ansible/` (`site.yml`, `templates/env.j2`) |
 | W13 | Monitoring & Observability | `monitoring/` (Prometheus, alert rules, Grafana provisioning), `/api/health`, `/api/metrics` |
