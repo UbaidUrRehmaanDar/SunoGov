@@ -1,19 +1,47 @@
 import { GoogleGenerativeAI, type Part } from '@google/generative-ai';
-
-const GOOGLE_MODEL = process.env.GOOGLE_MODEL || 'gemini-2.0-flash';
-
-const genAI = new GoogleGenerativeAI(process.env.GOOGLE_API_KEY || '');
+import { getGeminiConfig } from '@/lib/env';
 
 interface ImageAnalysisResult {
   description: string;
   is_civic_issue: boolean;
 }
 
+function parseAnalysis(text: string): ImageAnalysisResult {
+  const cleaned = text.trim().replace(/^```json\s*/, '').replace(/\s*```$/, '');
+  try {
+    const parsed = JSON.parse(cleaned);
+    return {
+      description: parsed.description || '',
+      is_civic_issue: parsed.is_civic_issue !== false,
+    };
+  } catch {
+    const match = cleaned.match(/\{[\s\S]*\}/);
+    if (match) {
+      try {
+        const parsed = JSON.parse(match[0]);
+        return {
+          description: parsed.description || '',
+          is_civic_issue: parsed.is_civic_issue !== false,
+        };
+      } catch {
+        return { description: cleaned, is_civic_issue: true };
+      }
+    }
+    return { description: cleaned, is_civic_issue: true };
+  }
+}
+
 export async function analyzeImage(
   imageBase64: string,
   userText: string
 ): Promise<ImageAnalysisResult> {
-  const model = genAI.getGenerativeModel({ model: GOOGLE_MODEL });
+  const { apiKey, model: modelName } = getGeminiConfig();
+  if (!apiKey) {
+    throw new Error('GOOGLE_API_KEY not set in environment');
+  }
+
+  const genAI = new GoogleGenerativeAI(apiKey);
+  const model = genAI.getGenerativeModel({ model: modelName });
 
   const prompt = `You are an image analyzer for a civic complaint system in Pakistan.
 
@@ -29,14 +57,10 @@ RULES:
 3. If the user provided text along with the image, consider that context in your analysis.
 4. Return ONLY valid JSON. No markdown fences.`;
 
-  const parts: Part[] = [
-    { text: prompt },
-  ];
-
+  const parts: Part[] = [{ text: prompt }];
   if (userText) {
     parts.push({ text: `User's additional context: ${userText}` });
   }
-
   parts.push({
     inlineData: {
       data: imageBase64,
@@ -46,32 +70,7 @@ RULES:
 
   try {
     const result = await model.generateContent({ contents: [{ role: 'user', parts }] });
-    const response = result.response;
-    const text = response.text();
-
-    const cleaned = text.trim().replace(/^```json\s*/, '').replace(/\s*```$/, '');
-
-    try {
-      const parsed = JSON.parse(cleaned);
-      return {
-        description: parsed.description || '',
-        is_civic_issue: parsed.is_civic_issue !== false,
-      };
-    } catch {
-      const match = cleaned.match(/\{[\s\S]*\}/);
-      if (match) {
-        try {
-          const parsed = JSON.parse(match[0]);
-          return {
-            description: parsed.description || '',
-            is_civic_issue: parsed.is_civic_issue !== false,
-          };
-        } catch {
-          return { description: cleaned, is_civic_issue: true };
-        }
-      }
-      return { description: cleaned, is_civic_issue: true };
-    }
+    return parseAnalysis(result.response.text());
   } catch (error: unknown) {
     console.error('Gemini image analysis error:', error);
     throw error instanceof Error ? error : new Error('Image analysis failed');
