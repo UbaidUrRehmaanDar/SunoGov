@@ -2,7 +2,7 @@ export function generateComplaint(
   issueDisplay: string,
   city: string,
   deptName: string,
-  userText: string
+  userText: number
 ): { urdu: string; english: string } {
   const today = new Date().toLocaleDateString('en-US', {
     year: 'numeric',
