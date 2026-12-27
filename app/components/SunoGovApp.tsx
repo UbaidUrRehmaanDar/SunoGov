@@ -120,11 +120,11 @@ function usePageFromPath(): [Page, (p: Page) => void] {
   const router = useRouter();
 
   const page = ((): Page => {
+    if (pathname === "/") return "home";
     if (pathname === "/results") return "results";
     if (pathname === "/about") return "about";
     if (pathname === "/dashboard") return "dashboard";
-    if (pathname === "/404") return "404";
-    return "home";
+    return "404";
   })();
 
   const navigate = (p: Page) => {
@@ -515,6 +515,7 @@ function HomePage({
   const [text, setText] = useState("");
   const [city, setCity] = useState("");
   const [cityOpen, setCityOpen] = useState(false);
+  const [cities, setCities] = useState<string[]>(CITIES);
   const [recording, setRecording] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -538,6 +539,22 @@ function HomePage({
 
   useEffect(() => {
     setTimeout(() => textRef.current?.focus(), 400);
+  }, []);
+
+  // The knowledge base knows more cities than the fallback list — load the real set.
+  useEffect(() => {
+    let cancelled = false;
+    fetch("/api/cities")
+      .then((r) => (r.ok ? r.json() : []))
+      .then((list: { name: string }[]) => {
+        if (!cancelled && Array.isArray(list) && list.length) {
+          setCities(list.map((c) => c.name));
+        }
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   const autoResize = (el: HTMLTextAreaElement) => {
@@ -840,7 +857,7 @@ function HomePage({
                       </div>
                     )}
                     <div className="px-1.5 py-0.5">
-                      {CITIES.map((c) => (
+                      {cities.map((c) => (
                         <motion.button
                           key={c}
                           whileHover={{ x: 3 }}
@@ -970,7 +987,7 @@ interface Channel {
   href: string | null;
 }
 
-function downloadPDF(content: string, filename: string, isUrdu: boolean = false) {
+function downloadPDF(content: string, filename: string) {
   const doc = new jsPDF({
     orientation: "portrait",
     unit: "mm",
@@ -1015,6 +1032,62 @@ function downloadPDF(content: string, filename: string, isUrdu: boolean = false)
   }
 
   doc.save(`${filename}.pdf`);
+}
+
+// jsPDF's built-in fonts cannot shape Arabic/Urdu script, so an Urdu letter would
+// export as broken glyphs. Render it with the browser's own engine instead and let
+// the user save it as PDF from the print dialog.
+function printUrduLetter(content: string, filename: string) {
+  const escapeHtml = (s: string) =>
+    s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+  const iframe = document.createElement("iframe");
+  iframe.setAttribute("aria-hidden", "true");
+  iframe.style.position = "fixed";
+  iframe.style.right = "0";
+  iframe.style.bottom = "0";
+  iframe.style.width = "0";
+  iframe.style.height = "0";
+  iframe.style.border = "0";
+  document.body.appendChild(iframe);
+
+  const doc = iframe.contentDocument;
+  if (!doc) {
+    iframe.remove();
+    return;
+  }
+
+  doc.open();
+  doc.write(
+    `<!doctype html><html dir="rtl" lang="ur"><head><meta charset="utf-8"><title>${escapeHtml(filename)}</title>` +
+      `<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&display=swap">` +
+      `<style>@page{size:A4;margin:18mm}` +
+      `body{margin:0;font-family:'Noto Nastaliq Urdu',serif;direction:rtl;text-align:right;font-size:14pt;line-height:2.3;white-space:pre-wrap}` +
+      `</style></head><body>${escapeHtml(content)}</body></html>`
+  );
+  doc.close();
+
+  const printNow = () => {
+    try {
+      iframe.contentWindow?.focus();
+      iframe.contentWindow?.print();
+    } finally {
+      setTimeout(() => iframe.remove(), 1500);
+    }
+  };
+
+  // Give the Nastaliq web font a moment to load, then fall back to printing anyway.
+  const fonts = doc.fonts;
+  if (fonts) {
+    Promise.race([
+      fonts.load('16px "Noto Nastaliq Urdu"', content.slice(0, 60)),
+      new Promise((resolve) => setTimeout(resolve, 2500)),
+    ])
+      .then(() => setTimeout(printNow, 150))
+      .catch(() => setTimeout(printNow, 150));
+  } else {
+    setTimeout(printNow, 800);
+  }
 }
 
 function buildChannels(dept: ClassifyResponse["department"]): Channel[] {
@@ -1594,13 +1667,17 @@ function ResultsPage({
                     <motion.button
                       whileTap={{ scale: 0.98 }}
                       onClick={() => {
-                        downloadPDF(letter, `application-${formLang === "urdu" ? "ur" : "en"}`, formLang === "urdu");
+                        if (formLang === "urdu") {
+                          printUrduLetter(letter, "application-ur");
+                        } else {
+                          downloadPDF(letter, "application-en");
+                        }
                       }}
                       className="w-full flex items-center justify-center gap-2 h-10 sm:h-8 rounded-xl bg-primary text-primary-foreground text-[13px] sm:text-[12px] font-semibold hover:opacity-90 transition-opacity"
                     >
                       <DownloadSimple size={14} weight="bold" className="sm:hidden" />
                       <DownloadSimple size={12} weight="bold" className="hidden sm:block" />
-                      {formLang === "urdu" ? "PDF ڈاؤنلوڈ کریں" : "Download PDF"}
+                      {formLang === "urdu" ? "پرنٹ / PDF محفوظ کریں" : "Download PDF"}
                     </motion.button>
                   </div>
                 </div>

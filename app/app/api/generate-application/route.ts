@@ -107,6 +107,12 @@ export async function POST(request: NextRequest) {
         metadata: result.metadata,
       });
     } catch (error: unknown) {
+      if ((error as { status?: number })?.status === 429) {
+        return NextResponse.json(
+          { error: 'The AI service rate limit was reached. Please try again later.' },
+          { status: 429 }
+        );
+      }
       const message = error instanceof Error ? error.message : 'Unknown error';
       console.error('Letter generation error:', message);
       return NextResponse.json(

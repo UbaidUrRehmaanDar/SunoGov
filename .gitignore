@@ -14,8 +14,11 @@ ENV/
 
 # Environment variables
 .env
-.env.local
-.env.*.local
+.env.*
+!.env.example
+!*.env.example
+!.env.local.example
+!*.env.local.example
 
 # IDE
 .idea/
@@ -28,11 +31,14 @@ ENV/
 .DS_Store
 Thumbs.db
 
-# Frontend
-frontend/.next/
-frontend/node_modules/
-frontend/out/
+# Node / Next.js
+node_modules/
+.next/
+out/
+.vercel
+npm-debug.log*
 
+*.tsbuildinfo
 # Models
 *.bin
 *.pt
@@ -40,8 +46,17 @@ frontend/out/
 *.safetensors
 models/
 
-# Frontend
-node_modules/
-.next/
-.vercel
-.env*
+# Terraform
+**/.terraform/*
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash.log
+.terraformrc
+
+# Ansible
+*.retry
+
+# Kubernetes secrets (never commit real secrets)
+k8s/**/secret.yaml
+k8s/**/*secret*.local.yaml

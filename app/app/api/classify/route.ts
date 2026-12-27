@@ -12,8 +12,17 @@ import { analyzeImage as analyzeImageGroq } from '@/lib/groq';
 import { generateComplaint } from '@/lib/complaint';
 import { classifyRequestSchema } from '@/lib/validation';
 import { rateLimit } from '@/lib/rate-limit';
+import { getImageAnalyzerPrimary } from '@/lib/env';
+import { observeRequest, incCounter } from '@/lib/metrics';
 
 export async function POST(request: NextRequest) {
+  const startedAt = Date.now();
+  const response = await handleClassify(request);
+  observeRequest('/api/classify', response.status, Date.now() - startedAt);
+  return response;
+}
+
+async function handleClassify(request: NextRequest): Promise<NextResponse> {
   // Rate limiting
   const ip = request.headers.get('x-forwarded-for') || request.headers.get('x-real-ip') || 'anonymous';
   const rateLimitResult = rateLimit(ip, { windowMs: 60000, maxRequests: 30 });
@@ -59,13 +68,28 @@ export async function POST(request: NextRequest) {
 
     try {
       if (image_base64) {
-        // Step 1: Try Gemini first, fall back to Groq if it fails
+        // Step 1: Analyze the image. Groq is primary by default (IMAGE_ANALYZER_PRIMARY),
+        // and the other provider is used as a fallback.
         let imageAnalysis;
-        try {
-          imageAnalysis = await analyzeImageGemini(image_base64, text || '');
-        } catch (geminiError) {
-          console.error('Gemini failed, trying Groq:', geminiError);
-          imageAnalysis = await analyzeImageGroq(image_base64, text || '');
+        const primary = getImageAnalyzerPrimary();
+        if (primary === 'groq') {
+          try {
+            imageAnalysis = await analyzeImageGroq(image_base64, text || '');
+            incCounter('sunogov_image_analysis_total', 'Image analyses by provider', { provider: 'groq', result: 'success' });
+          } catch (groqError) {
+            console.error('Groq failed, trying Gemini:', groqError);
+            incCounter('sunogov_image_analysis_total', 'Image analyses by provider', { provider: 'groq', result: 'error' });
+            imageAnalysis = await analyzeImageGemini(image_base64, text || '');
+          }
+        } else {
+          try {
+            imageAnalysis = await analyzeImageGemini(image_base64, text || '');
+            incCounter('sunogov_image_analysis_total', 'Image analyses by provider', { provider: 'gemini', result: 'success' });
+          } catch (geminiError) {
+            console.error('Gemini failed, trying Groq:', geminiError);
+            incCounter('sunogov_image_analysis_total', 'Image analyses by provider', { provider: 'gemini', result: 'error' });
+            imageAnalysis = await analyzeImageGroq(image_base64, text || '');
+          }
         }
 
         if (!imageAnalysis.is_civic_issue) {
@@ -75,16 +99,16 @@ export async function POST(request: NextRequest) {
           );
         }
 
-        // Step 2: Combine image description with user text for Zen classification
+        // Step 2: Combine image description with user text for text classification
         textForClassification = imageAnalysis.description;
         if (text) {
           textForClassification = `${text}\n\n[Image analysis: ${imageAnalysis.description}]`;
         }
 
-        // Step 3: Zen classifies the text (free tier)
+        // Step 3: Text AI classifies the text (OpenRouter free route)
         extraction = await classifyText(textForClassification, issueIds, cities);
       } else {
-        // Text-only: Zen classifies directly (free tier)
+        // Text-only: Text AI classifies directly (OpenRouter free route)
         extraction = await classifyText(textForClassification, issueIds, cities);
       }
     } catch (error: unknown) {
@@ -93,6 +117,12 @@ export async function POST(request: NextRequest) {
         return NextResponse.json(
           { error: 'AI classification timed out. Please try again.' },
           { status: 504 }
+        );
+      }
+      if ((error as { status?: number })?.status === 429) {
+        return NextResponse.json(
+          { error: 'The AI service rate limit was reached. Please try again later.' },
+          { status: 429 }
         );
       }
       const message = error instanceof Error ? error.message : 'Unknown error';
@@ -104,7 +134,8 @@ export async function POST(request: NextRequest) {
 
     const issueId = extraction.issue_id || '';
     const qwenCity = extraction.city;
-    let city = qwenCity || city_hint || '';
+    // The city the user picked explicitly always wins over the model's guess.
+    let city = city_hint || qwenCity || '';
     const language = extraction.language || 'english';
     const confidence = extraction.confidence || 0;
     const userProvidedCity = !!city_hint;

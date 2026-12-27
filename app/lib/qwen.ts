@@ -1,24 +1,8 @@
-import OpenAI from 'openai';
-import type { ChatCompletionContentPart } from 'openai/resources/chat/completions';
-
-const MODEL_NAME = process.env.AI_CLASSIFY_MODEL || process.env.ZEN_CLASSIFY_MODEL || 'deepseek-v4-flash-free';
-const BASE_URL = process.env.OPENCODE_BASE_URL || process.env.ZEN_BASE_URL || 'https://opencode.ai/zen/v1';
-
-let client: OpenAI | null = null;
-
-function getClient(): OpenAI {
-  if (!client) {
-    const apiKey = process.env.OPENCODE_API_KEY || process.env.ZEN_API_KEY;
-    if (!apiKey) {
-      throw new Error('OPENCODE_API_KEY not set in environment');
-    }
-    client = new OpenAI({
-      apiKey,
-      baseURL: BASE_URL,
-    });
-  }
-  return client;
-}
+import type {
+  ChatCompletionContentPart,
+  ChatCompletionCreateParamsNonStreaming,
+} from 'openai/resources/chat/completions';
+import { getTextClient, getTextModel } from '@/lib/text-ai';
 
 function stripMarkdownFences(text: string): string {
   let cleaned = text.trim();
@@ -88,18 +72,23 @@ export async function classifyText(
   issueIds: string[],
   cities: string[]
 ): Promise<ClassificationResult> {
-  const openai = getClient();
+  const openai = getTextClient();
   const systemPrompt = buildClassificationPrompt(issueIds, cities);
 
   try {
     const response = await openai.chat.completions.create(
       {
-        model: MODEL_NAME,
+        model: getTextModel(),
         messages: [
           { role: 'system', content: systemPrompt },
           { role: 'user', content: text },
         ],
-      },
+        max_tokens: 500,
+        // OpenRouter extension: the free router often picks a reasoning model.
+        // Without this the reply can spend the whole budget thinking and return
+        // no JSON at all.
+        reasoning: { effort: 'none' },
+      } as unknown as ChatCompletionCreateParamsNonStreaming,
       { timeout: 30000 }
     );
 
@@ -131,7 +120,7 @@ export async function classifyImage(
   issueIds: string[],
   cities: string[]
 ): Promise<ClassificationResult> {
-  const openai = getClient();
+  const openai = getTextClient();
   const systemPrompt = buildClassificationPrompt(issueIds, cities);
 
   const dataUrl = `data:image/jpeg;base64,${imageBase64}`;
@@ -145,7 +134,7 @@ export async function classifyImage(
   try {
     const response = await openai.chat.completions.create(
       {
-        model: MODEL_NAME,
+        model: getTextModel(),
         messages: [
           { role: 'system', content: systemPrompt },
           { role: 'user', content: userContent },
