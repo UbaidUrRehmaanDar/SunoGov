@@ -1,0 +1,15 @@
+# Gitleaks configuration — SunoGov
+# Extends the default rule set and documents the one intentional exemption:
+# the example env files hold EMPTY placeholders (GROQ_API_KEY_1= ...), never keys.
+# Real values live in app/.env.local, which is git-ignored.
+title = "SunoGov gitleaks config"
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Placeholder env example files — empty values, not secrets"
+paths = [
+  '''(^|/)\.env\.local\.example$''',
+  '''(^|/)\.env\.example$''',
+]
