@@ -2,6 +2,7 @@
 # Size is 2Gi on purpose: both PVs share storageClassName "manual", so giving Prometheus
 # 1Gi and Grafana 2Gi makes the one-to-one binding deterministic. With identical
 # capacities the binder matched them alphabetically and crossed the two claims.
+# The path is under /data (not /tmp) because minikube recreates /tmp on restart.
 apiVersion: v1
 kind: PersistentVolume
 metadata:
@@ -14,7 +15,7 @@ spec:
   persistentVolumeReclaimPolicy: Retain
   storageClassName: manual
   hostPath:
-    path: /tmp/sunogov-grafana-data
+    path: /data/sunogov-grafana-data
     type: DirectoryOrCreate
 ---
 apiVersion: v1
