@@ -96,6 +96,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          # gitleaks-action scans the pushed commit range (<first>^..<head>); a shallow
+          # clone has no parent commit, which made the Secret scan fail with
+          # "ambiguous argument ... unknown revision".
+          fetch-depth: 0
 
       - name: Audit dependencies
         working-directory: app
