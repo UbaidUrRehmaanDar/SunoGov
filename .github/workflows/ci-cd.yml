@@ -1,4 +1,4 @@
-﻿name: SunoGov CI/CD Pipeline
+name: SunoGov CI/CD Pipeline
 
 # DevOps W3 (CI), W4 (CD), W6/W7 (containers + image security), W14 (DevSecOps), W15 (GitOps)
 on:
@@ -17,7 +17,7 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  # â”€â”€ 1. Build & test â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  # ── 1. Build & test ────────────────────────────────────────────────────────
   build-test:
     name: Build & Test
     runs-on: ubuntu-latest
@@ -44,7 +44,7 @@ jobs:
         env:
           NEXT_TELEMETRY_DISABLED: "1"
 
-  # â”€â”€ 2. Compose stack: build every service, run it, smoke-test it â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  # ── 2. Compose stack: build every service, run it, smoke-test it ───────────
   compose:
     name: Compose Stack (build, run, smoke-test)
     runs-on: ubuntu-latest
@@ -90,7 +90,7 @@ jobs:
         if: always()
         run: docker compose down -v
 
-  # â”€â”€ 3. Security (Shift-left / DevSecOps) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  # ── 3. Security (Shift-left / DevSecOps) ───────────────────────────────────
   security:
     name: Security Scan
     runs-on: ubuntu-latest
@@ -122,7 +122,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-  # â”€â”€ 4. Container build, scan, push â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  # ── 4. Container build, scan, push ─────────────────────────────────────────
   docker:
     name: Build & Scan Image
     needs: [build-test, compose, security]
@@ -171,7 +171,7 @@ jobs:
         if: github.ref == 'refs/heads/master' && github.event_name == 'push'
         run: docker push ${{ env.IMAGE_NAME }}:${{ github.sha }}
 
-  # â”€â”€ 5. Deploy (GitOps) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  # ── 5. Deploy (GitOps) ─────────────────────────────────────────────────────
   deploy:
     name: Deploy to Kubernetes
     needs: docker
@@ -193,6 +193,6 @@ jobs:
       - name: No GitOps controller configured
         if: env.ARGOCD_SERVER == ''
         run: |
-          echo "ARGOCD_SERVER secret is not set â€” skipping the GitOps tag bump."
+          echo "ARGOCD_SERVER secret is not set — skipping the GitOps tag bump."
           echo "The freshly pushed image is ghcr.io/$(echo '${{ github.repository }}' | tr '[:upper:]' '[:lower:]'):${{ github.sha }}"
           echo "and the manifests in k8s/ can be applied with: kubectl apply -f k8s/"
